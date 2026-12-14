@@ -144,11 +144,11 @@ python scripts/run_krea2.py --recipe hybridPolish --prompt-file my_prompt.txt --
   - Krea 2 官方模型体系（`krea/Krea-2-Turbo`）
   - **Cat Tower Turbo INT4 ConvRot** — `nukomasshigura`（[Hugging Face](https://huggingface.co/nukomasshigura/Krea2-Cat-Tower)）
   - **DaSiWa Krea 2 Turbo V3 INT8** — `releaseworthy` / DaSiWa（[Hugging Face](https://huggingface.co/releaseworthy/dasiwa-krea2-turbo-int8)）
-- **开源 LoRA 创作者**（完整参数表与来源见 [`docs/03_lora_recipes_and_ab_tests.md`](docs/03_lora_recipes_and_ab_tests.md)）：
+- **开源 LoRA 创作者**（完整参数表与直达链接见 [`docs/03_lora_recipes_and_ab_tests.md`](docs/03_lora_recipes_and_ab_tests.md)）：
   - `极光旧梦 v1.1 (auroraNostalgia)` — **`qingjiubenqing`**（[Civitai #3001800](https://civitai.com/models/3001800)）
   - `Afterlight_v1` & `Detailer-KREA2` — **`alcaitiff`**（[Civitai #2776767](https://civitai.com/models/2776767) / [Civitai #2729908](https://civitai.com/models/2729908)）
-  - `KR2_NeoObscura_10` — [Civitai #2861285](https://civitai.com/models/2861285)
-  - `wlop_c1` & `Krea2Rella_c1`（**`shijingyuan0186`**）、`light_c1`（**`bakaff`**）、`krea2-midj_c1`（**`fengmu`**）、`z3zz4-k2-4_c1`（**`storyaura`**）— [ModelScope AIGC](https://www.modelscope.cn/aigc/home)
+  - `KR2_NeoObscura_10` — **`NeuralVandal`**（[Civitai #2861285](https://civitai.com/models/2861285)）
+  - [`wlop_c1`](https://www.modelscope.cn/models/shijingyuan0186/wlop) & [`Krea2Rella_c1`](https://www.modelscope.cn/models/shijingyuan0186/Krea2Rella)（**`shijingyuan0186`**）、[`light_c1`](https://www.modelscope.cn/models/bakaff/light)（**`bakaff`**）、[`krea2-midj_c1`](https://www.modelscope.cn/models/fengmu/krea2-midj)（**`fengmu`**）、[`z3zz4-k2-4_c1`](https://www.modelscope.cn/models/storyaura/z3zz4-k2-4)（**`storyaura`**）— ModelScope
   - `krea2-anythng` Sketch ControlNet — **`tori29umai`**（[Hugging Face](https://huggingface.co/tori29umai/krea2-controlnet)）
 - **核心自定义节点**：[`kgilper/krea-reference`](https://github.com/kgilper/krea-reference) · [`K3nt3L/ComfyUI-Krea2-Enhancer`](https://github.com/K3nt3L/ComfyUI-Krea2-Enhancer) · [`yolain/ComfyUI-Easy-Use`](https://github.com/yolain/ComfyUI-Easy-Use) · [`tori29umai0123/comfyui-krea2-controlnetPlus`](https://github.com/tori29umai0123/comfyui-krea2-controlnetPlus)
 

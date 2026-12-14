@@ -45,17 +45,17 @@
 
 > 本仓库仅记录配方与下载索引，**不重新分发任何 `.safetensors` 模型权重**。请点击对应来源支持各位开源训练者，并遵守其各自许可协议。
 
-| 文件名（放置于 `models/loras/`） | 开源作者 / 原始来源 | 角色定位 | 触发词 / 备注 |
+| 文件名（放置于 `models/loras/`） | 开源作者 / 实测直达地址 | 角色定位 | 触发词 / 备注 |
 | :--- | :--- | :--- | :--- |
 | `krea2_auroraNostalgia(极光旧梦)-AURORAL-1.1.safetensors` | **`qingjiubenqing`** · [Civitai #3001800](https://civitai.com/models/3001800) | 光学通透感、发丝与皮肤发光质感 | 无需 `w10p,` |
 | `Afterlight_v1.safetensors` | **`alcaitiff`** · [Civitai #2776767](https://civitai.com/models/2776767) | 体积光束、羽毛边缘透光与金属高光 | Turbo 上限 `0.30–0.35` |
 | `Detailer-KREA2.safetensors` | **`alcaitiff`** · [Civitai #2729908](https://civitai.com/models/2729908) | 微观花丝、首饰与材质精雕 | Turbo 上限 `0.25–0.35` |
-| `KR2_NeoObscura_10.safetensors` | [Civitai #2861285](https://civitai.com/models/2861285) | 超现实表现主义厚涂海报 | 必须单挂 `1.15`，触发词 `Illustration image :, Poster, digital art` |
-| `wlop_c1-st4000.safetensors` | **`shijingyuan0186`** · [ModelScope AIGC](https://www.modelscope.cn/aigc/home) | 戏剧化逆光、轮廓张力、飘动发丝与布料动态 | 需在提示词开头加 `w10p,` |
-| `Krea2Rella_c1-st8000.safetensors` | **`shijingyuan0186`** · [ModelScope AIGC](https://www.modelscope.cn/aigc/home) | 宏大建筑秩序、精致 2D 动漫勾线与色彩和谐度 | — |
-| `light_c1-st2000.safetensors` | **`bakaff`** · [ModelScope AIGC](https://www.modelscope.cn/aigc/home) | 锐利轮廓光、明暗价值分离与光晕 | — |
-| `krea2-midj_c1-st3000.safetensors` | **`fengmu`** · [ModelScope AIGC](https://www.modelscope.cn/aigc/home) | 杂志感大场景构图景深与比例压迫感 | 仅 `5lora` / `Plan A` 使用 |
-| `z3zz4-k2-4_c1-st5000.safetensors` | **`storyaura`** · [ModelScope AIGC](https://www.modelscope.cn/aigc/home) | 锐利动漫人物造型与干脆利落的明暗交界线 | — |
+| `KR2_NeoObscura_10.safetensors` | **`NeuralVandal`** · [Civitai #2861285](https://civitai.com/models/2861285) | 超现实表现主义厚涂海报 | 必须单挂 `1.15`，触发词 `Illustration image :, Poster, digital art` |
+| `wlop_c1-st4000.safetensors` | **`shijingyuan0186`** · [ModelScope: wlop](https://www.modelscope.cn/models/shijingyuan0186/wlop) | 戏剧化逆光、轮廓张力、飘动发丝与布料动态 | 需在提示词开头加 `w10p,` |
+| `Krea2Rella_c1-st8000.safetensors` | **`shijingyuan0186`** · [ModelScope: Krea2Rella](https://www.modelscope.cn/models/shijingyuan0186/Krea2Rella) | 宏大建筑秩序、精致 2D 动漫勾线与色彩和谐度 | — |
+| `light_c1-st2000.safetensors` | **`bakaff`** · [ModelScope: light](https://www.modelscope.cn/models/bakaff/light) | 锐利轮廓光、明暗价值分离与光晕 | — |
+| `krea2-midj_c1-st3000.safetensors` | **`fengmu`** · [ModelScope: krea2-midj](https://www.modelscope.cn/models/fengmu/krea2-midj) | 杂志感大场景构图景深与比例压迫感 | 仅 `5lora` / `Plan A` 使用 |
+| `z3zz4-k2-4_c1-st5000.safetensors` | **`storyaura`** · [ModelScope: z3zz4-k2-4](https://www.modelscope.cn/models/storyaura/z3zz4-k2-4) | 锐利动漫人物造型与干脆利落的明暗交界线 | — |
 | `krea2-anythng_step_007000.safetensors` | **`tori29umai`** · [Hugging Face](https://huggingface.co/tori29umai/krea2-controlnet) | 配合 `controlnetPlus` 实现手绘草图构图控制 | 搭配 `comfyui-krea2-controlnetPlus` |
 
 ---
