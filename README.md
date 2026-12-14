@@ -2,7 +2,7 @@
 
 > 在 **RTX 4060 (8GB VRAM) + 16GB RAM** 上跑出剧场版 2D 动漫主视觉、多角色零串色同框、头身解耦无冲突换装与美术馆级超现实海报的完整实战经验库。
 
-本项目整理自数百次真实 A/B 对比测试，包含 **7 套即插即用 ComfyUI 工作流 JSON**、**5 篇深度避坑手册**、**7 组完整「参考图 + 提示词 → 成图」对照展示集（[`examples/SHOWCASE.md`](examples/SHOWCASE.md)）**、**CLI 自动化脚本** 以及可直接装进 AI Coding Agent 的 **通用版 Skill**。所有耗时与显存数据均基于本地 8GB 显卡实测，无云端 API 依赖。
+本项目整理自数百次真实 A/B 对比测试，包含 **10 套即插即用 ComfyUI 工作流 JSON**（含 7 套 Krea 2 生图/参考图/换装工作流 + 3 套真 4K 超分与 MOSS 精修工作流）、**6 篇深度避坑手册**、**7 组完整「参考图 + 提示词 → 成图」对照展示集（[`examples/SHOWCASE.md`](examples/SHOWCASE.md)）**、**CLI 自动化脚本** 以及可直接装进 AI Coding Agent 的 **通用版 Skill**。所有耗时与显存数据均基于本地 8GB 显卡实测，无云端 API 依赖。
 
 ---
 
@@ -16,6 +16,7 @@
 | **无冲突换装** | 两张全身图硬塞导致旧衣打架+换脸 | **1B-Swap 头身解耦 4 卡**（仅头部卡 `1.00` + 颈下服装卡 `0.72` + 构图 + 光影） | 零旧衣残留、零换脸漂移 |
 | **风格边界突破** | 二次元 LoRA 叠挂压死非动漫风格 | **NeoObscura 1.15 低布局锁**（单挂 `1.15` + V11 释放布局与画风） | 从动漫白底立绘直接转化为红黑分割超现实厚涂海报 |
 | **局部修手 / 清除幽灵** | 盲裁局部重绘导致物体膨胀失真 | **全画布原尺寸 `SetLatentNoiseMask + DifferentialDiffusion` + 原图无损贴回** | 100% 保留未遮罩区域像素，零接缝修复手指与角落残影 |
+| **真 4K 超分与精修** | 4K 放大易爆显存或重绘跑偏 | **双路线互补**：`SeedVR2 7B` 纯像素无损 4K（`BlockSwap=32`） + `MOSS 1.1` 8 分块 4 步精修（~87 秒，横竖一键切换） | 8GB 显存稳控 **≤7.6 GB**，兼顾 100% 保原笔触与刀锋级洗质感 |
 
 ---
 
@@ -52,24 +53,28 @@
 
 ```text
 comfyui-krea2-8gb-studio/
-├── docs/                                         # 5 篇实测避坑与方法论文档
+├── docs/                                         # 6 篇实测避坑与方法论文档
 │   ├── 01_hardware_and_vram_8gb.md               # 8G 显存 / 16G 内存启动红线 & 跨 VAE 像素域铁律
 │   ├── 02_speed_and_models_benchmark.md          # 250s -> 95s 极速方案 & 底模实测横评
 │   ├── 03_lora_recipes_and_ab_tests.md           # LoRA 配方矩阵、Turbo 低权重法则与淘汰清单
 │   ├── 04_reference_multichar_swap_inpaint.md    # V11 单人 / 4人同框 / 头身解耦换装 / 草图 / 无痕修手
-│   └── 05_prompt_engineering_cfg1.md             # Krea 2 (cfg=1.0) 美术导演级长提示词指南
+│   ├── 05_prompt_engineering_cfg1.md             # Krea 2 (cfg=1.0) 美术导演级长提示词指南
+│   └── 06_4k_upscale_seedvr2_and_moss.md         # 真 4K 双路线超分（SeedVR2 7B / MOSS 1.1）与跨生态闭环
 ├── examples/                                     # 7 组完整「参考图 + 提示词 → 成图」对照示例
 │   ├── SHOWCASE.md                               # 图文对照展示页（含可折叠完整提示词）
 │   ├── references/                               # 9 张原创角色/风格 WebP 参考卡 + 3 张 SVG 裁剪/布局示意占位卡
 │   └── prompts/                                  # 7 份完整 UTF-8 提示词 .txt 源码
-├── workflows/                                    # 7 套自研 ComfyUI 工作流 JSON（内置中文节点说明）
+├── workflows/                                    # 10 套 ComfyUI 工作流 JSON（内置中文节点说明）
 │   ├── 01_极速95秒_单人参考图_CatTower_INT4_HybridPolish.json
 │   ├── 02_零冲突换装_1B_Swap_头身解耦4卡.json
 │   ├── 03_多人同框_1B_Multi_4角色6卡_防过烘单Pass.json
 │   ├── 04_超现实厚涂海报_NeoObscura_115_低布局锁.json
 │   ├── 05_planC_暗金逆光两遍_2304.json
 │   ├── 06_planB_明亮粉彩单遍_1920.json
-│   └── 07_HybridPolish_CatTowerINT4_默认单遍.json
+│   ├── 07_HybridPolish_CatTowerINT4_默认单遍.json
+│   ├── 08_真4K纯像素超分_SeedVR2_7B_8G防爆版.json
+│   ├── 09_真4K万能精修_MOSS_1.1_87秒横竖一键切换.json
+│   └── 10_端到端一键真4K_Krea2起稿_MOSS精修.json
 ├── scripts/
 │   ├── run_krea2.py                              # CLI 命令行一键提交/查询脚本（支持自定义地址与配方）
 │   ├── export_workflows.py                       # 从配方自动导出 ComfyUI UI 格式工作流 JSON
@@ -90,6 +95,8 @@ comfyui-krea2-8gb-studio/
   2. [`krea-reference`](https://github.com/kgilper/krea-reference) — V11 多图参考卡（单人、多人同框、头身解耦换装核心）
   3. [`ComfyUI-Krea2-Enhancer`](https://github.com/K3nt3L/ComfyUI-Krea2-Enhancer) — 提供 `Krea2TurboReferenceSigmaSchedulerFromLatent`（95 秒提速核心）与 `Krea2T-Enhancer-Advanced`
   4. *(可选)* [`comfyui-krea2-controlnetPlus`](https://github.com/tori29umai0123/comfyui-krea2-controlnetPlus) — 手绘草图/轮廓构图引导
+  5. *(真 4K 超分可选)* [`ComfyUI-SeedVR2_VideoUpscaler`](https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler) — 工作流 `08` 纯像素无损 4K 超分
+  6. *(真 4K 精修可选)* [`ComfyUI_UltimateSDUpscale`](https://github.com/ssitu/ComfyUI_UltimateSDUpscale) — 工作流 `09` / `10` MOSS 1.1 精准 8 分块 4K 精修
 
 ### 2. 基础模型清单
 
@@ -133,6 +140,7 @@ python scripts/run_krea2.py --recipe hybridPolish --prompt-file my_prompt.txt --
 - **选 LoRA 权重、总把画面烘糊 / 变油腻 2.5D** → 看 [`docs/03_lora_recipes_and_ab_tests.md`](docs/03_lora_recipes_and_ab_tests.md)
 - **想做单人锁脸、4 人同框、无冲突换装、修手** → 看 [`docs/04_reference_multichar_swap_inpaint.md`](docs/04_reference_multichar_swap_inpaint.md) + 用工作流 `01` / `02` / `03`
 - **Krea 2 出图总是发灰平淡、楼梯穿帮、镜头不炸** → 看 [`docs/05_prompt_engineering_cfg1.md`](docs/05_prompt_engineering_cfg1.md)
+- **定稿后想无损拉到真 4K，或给 1K/2K 老图 87 秒洗质感** → 看 [`docs/06_4k_upscale_seedvr2_and_moss.md`](docs/06_4k_upscale_seedvr2_and_moss.md) + 用工作流 `08`（SeedVR2 纯像素）/ `09`（MOSS 精修）/ `10`（端到端）
 
 ---
 
@@ -150,7 +158,7 @@ python scripts/run_krea2.py --recipe hybridPolish --prompt-file my_prompt.txt --
   - `KR2_NeoObscura_10` — **`NeuralVandal`**（[Civitai #2861285](https://civitai.com/models/2861285)）
   - [`wlop_c1`](https://www.modelscope.cn/models/shijingyuan0186/wlop) & [`Krea2Rella_c1`](https://www.modelscope.cn/models/shijingyuan0186/Krea2Rella)（**`shijingyuan0186`**）、[`light_c1`](https://www.modelscope.cn/models/bakaff/light)（**`bakaff`**）、[`krea2-midj_c1`](https://www.modelscope.cn/models/fengmu/krea2-midj)（**`fengmu`**）、[`z3zz4-k2-4_c1`](https://www.modelscope.cn/models/storyaura/z3zz4-k2-4)（**`storyaura`**）— ModelScope
   - `krea2-anythng` Sketch ControlNet — **`tori29umai`**（[Hugging Face](https://huggingface.co/tori29umai/krea2-controlnet)）
-- **核心自定义节点**：[`kgilper/krea-reference`](https://github.com/kgilper/krea-reference) · [`K3nt3L/ComfyUI-Krea2-Enhancer`](https://github.com/K3nt3L/ComfyUI-Krea2-Enhancer) · [`yolain/ComfyUI-Easy-Use`](https://github.com/yolain/ComfyUI-Easy-Use) · [`tori29umai0123/comfyui-krea2-controlnetPlus`](https://github.com/tori29umai0123/comfyui-krea2-controlnetPlus)
+- **核心自定义节点**：[`kgilper/krea-reference`](https://github.com/kgilper/krea-reference) · [`K3nt3L/ComfyUI-Krea2-Enhancer`](https://github.com/K3nt3L/ComfyUI-Krea2-Enhancer) · [`yolain/ComfyUI-Easy-Use`](https://github.com/yolain/ComfyUI-Easy-Use) · [`tori29umai0123/comfyui-krea2-controlnetPlus`](https://github.com/tori29umai0123/comfyui-krea2-controlnetPlus) · [`numz/ComfyUI-SeedVR2_VideoUpscaler`](https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler) · [`ssitu/ComfyUI_UltimateSDUpscale`](https://github.com/ssitu/ComfyUI_UltimateSDUpscale)
 
 ### 协议与版权边界
 - 本项目原创文档、工作流 JSON、脚本与 SVG 示意卡采用 **MIT License** 开源。
