@@ -2,7 +2,7 @@
 
 > 在 **RTX 4060 (8GB VRAM) + 16GB RAM** 上跑出剧场版 2D 动漫主视觉、多角色零串色同框、头身解耦无冲突换装与美术馆级超现实海报的完整实战经验库。
 
-本项目整理自数百次真实 A/B 对比测试，包含 **7 套即插即用 ComfyUI 工作流 JSON**、**5 篇深度避坑手册**、**CLI 自动化脚本** 以及可直接装进 AI Coding Agent 的 **通用版 Skill**。所有耗时与显存数据均基于本地 8GB 显卡实测，无云端 API 依赖。
+本项目整理自数百次真实 A/B 对比测试，包含 **7 套即插即用 ComfyUI 工作流 JSON**、**5 篇深度避坑手册**、**7 组完整「参考图 + 提示词 → 成图」对照展示集（[`examples/SHOWCASE.md`](examples/SHOWCASE.md)）**、**CLI 自动化脚本** 以及可直接装进 AI Coding Agent 的 **通用版 Skill**。所有耗时与显存数据均基于本地 8GB 显卡实测，无云端 API 依赖。
 
 ---
 
@@ -21,20 +21,22 @@
 
 ## 实测样张展示（均由本地 RTX 4060 8GB 直出）
 
+> 👉 **查看全部 7 组「输入参考图 + 完整提示词 → 成图」逐一对照**：[**`examples/SHOWCASE.md`**](examples/SHOWCASE.md)（所有提示词源码在 [`examples/prompts/`](examples/prompts/)，参考卡在 [`examples/references/`](examples/references/)）
+
 | ⚡ 95 秒极速主力：`Cat Tower INT4` + `Hybrid+Polish` (8 步) | 🦇 暗黑哥特深度：`DaSiWa V3 INT8` + `Hybrid+Polish` (210s) |
 | :---: | :---: |
 | <img src="assets/01_cattower_int4_95s_8step_angel.webp" width="420" /> | <img src="assets/02_dasiwa_v3_int8_gothic_throne.webp" width="420" /> |
-| *工作流 `01`：`1088×1440`，7 LoRA，Turbo Sigma `er_sde` 8 步，**95.2 秒*** | *暗金天鹅绒与哥特光影首选底模（切底模即可复用工作流 `01`）* |
+| *工作流 `01`：`1088×1440`，7 LoRA，Turbo Sigma `er_sde` 8 步，**95.2 秒*** · [参考图 & 提示词](examples/SHOWCASE.md#case-1) | *暗金天鹅绒与哥特光影首选底模（切底模即可复用工作流 `01`）* · [参考图 & 提示词](examples/SHOWCASE.md#case-2) |
 
 | 🃏 暗金逆光两遍：`1B` 双卡 + `Plan C` (`1440×1920`) | 🎨 超现实厚涂海报：`NeoObscura 1.15` + V11 低布局锁 |
 | :---: | :---: |
 | <img src="assets/03_planC_1B_dualcard_tarot.webp" width="420" /> | <img src="assets/05_neoobscura_115_poster.webp" width="420" /> |
-| *工作流 `05` 配方：Pass 1 混合锁结构，Pass 2 单挂极光旧梦上釉* | *工作流 `04`：打破动漫立绘束缚的红黑视觉分割海报* |
+| *工作流 `05` 配方：Pass 1 混合锁结构，Pass 2 单挂极光旧梦上釉* · [参考图 & 提示词](examples/SHOWCASE.md#case-3) | *工作流 `04`：打破动漫立绘束缚的红黑视觉分割海报* · [参考图 & 提示词](examples/SHOWCASE.md#case-5) |
 
-| 🌙 夜景清透质感：`Cat Tower INT4` + `Hybrid+Polish` |
-| :---: |
-| <img src="assets/06_cattower_int4_moonlit_flute.webp" width="420" /> |
-| *月夜竹林与金线刺绣细节，INT4 量化下依旧保持极高锐度* |
+| 🌙 夜景清透质感：`Cat Tower INT4` + `Hybrid+Polish` | 👗 头身解耦零冲突换装：`1B-Swap` 4 卡 (`1344×2240`) |
+| :---: | :---: |
+| <img src="assets/06_cattower_int4_moonlit_flute.webp" width="420" /> | <img src="assets/07_1B_swap_head_body_decoupled.webp" width="335" /> |
+| *月夜竹林与金线刺绣细节，INT4 量化下依旧保持极高锐度* · [参考图 & 提示词](examples/SHOWCASE.md#case-6) | *工作流 `02`：仅头部卡 `1.00` + 颈下服装卡 `0.72`，零旧衣/换脸冲突* · [解耦对照 & 提示词](examples/SHOWCASE.md#case-7) |
 
 ### 👥 4 角色 6 卡同框：`1B-Multi` 防过度烘焙单 Pass (`1920×1088`)
 
@@ -42,7 +44,7 @@
   <img src="assets/04_1B_multi_4char_6card_singlepass.webp" width="860" />
 </p>
 
-*工作流 `03`：4 张纯白底角色卡（各 `0.90`）+ `Balance strong cards = off`，A/B 实测证明亮色粉彩多人场景**止步 Pass 1** 比任何两遍重绘更通透、线条更细腻。*
+*工作流 `03`：4 张纯白底角色卡（各 `0.90`）+ `Balance strong cards = off`，A/B 实测证明亮色粉彩多人场景**止步 Pass 1** 比任何两遍重绘更通透、线条更细腻。→ [查看 4 角色参考卡与完整提示词](examples/SHOWCASE.md#case-4)*
 
 ---
 
@@ -56,6 +58,10 @@ comfyui-krea2-8gb-studio/
 │   ├── 03_lora_recipes_and_ab_tests.md           # LoRA 配方矩阵、Turbo 低权重法则与淘汰清单
 │   ├── 04_reference_multichar_swap_inpaint.md    # V11 单人 / 4人同框 / 头身解耦换装 / 草图 / 无痕修手
 │   └── 05_prompt_engineering_cfg1.md             # Krea 2 (cfg=1.0) 美术导演级长提示词指南
+├── examples/                                     # 7 组完整「参考图 + 提示词 → 成图」对照示例
+│   ├── SHOWCASE.md                               # 图文对照展示页（含可折叠完整提示词）
+│   ├── references/                               # 9 张原创角色/风格 WebP 参考卡 + 3 张 SVG 裁剪/布局示意占位卡
+│   └── prompts/                                  # 7 份完整 UTF-8 提示词 .txt 源码
 ├── workflows/                                    # 7 套自研 ComfyUI 工作流 JSON（内置中文节点说明）
 │   ├── 01_极速95秒_单人参考图_CatTower_INT4_HybridPolish.json
 │   ├── 02_零冲突换装_1B_Swap_头身解耦4卡.json

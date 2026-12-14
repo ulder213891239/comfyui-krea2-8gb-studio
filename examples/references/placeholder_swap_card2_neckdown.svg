@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 420" width="320" height="420">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#171923"/>
+      <stop offset="100%" stop-color="#1f2433"/>
+    </linearGradient>
+    <pattern id="hatch" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#ef5350" stroke-opacity="0.22" stroke-width="2"/>
+    </pattern>
+  </defs>
+
+  <rect width="320" height="420" rx="14" fill="url(#bg2)"/>
+  <rect x="8" y="8" width="304" height="404" rx="10" fill="none" stroke="#3a4361" stroke-width="1.5" stroke-dasharray="6 5"/>
+
+  <!-- Title badge -->
+  <rect x="24" y="22" width="272" height="32" rx="7" fill="#232a40"/>
+  <text x="160" y="42" fill="#eef2ff" font-size="13" font-weight="700" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" text-anchor="middle">Card 2 · 服装参考图裁剪规范</text>
+
+  <!-- Excluded head region -->
+  <rect x="24" y="66" width="272" height="72" rx="8" fill="url(#hatch)" stroke="#ef5350" stroke-opacity="0.55"/>
+  <circle cx="160" cy="100" r="22" fill="none" stroke="#ef5350" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <line x1="142" y1="82" x2="178" y2="118" stroke="#ef5350" stroke-width="2.2"/>
+  <line x1="178" y1="82" x2="142" y2="118" stroke="#ef5350" stroke-width="2.2"/>
+  <text x="160" y="131" fill="#ff8a80" font-size="11" font-weight="700" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" text-anchor="middle">彻底裁掉原图头部与发丝（防换脸 / 串发色）</text>
+
+  <!-- Scissors cut line -->
+  <line x1="18" y1="150" x2="302" y2="150" stroke="#ffca28" stroke-width="2" stroke-dasharray="7 5"/>
+  <rect x="104" y="139" width="112" height="22" rx="11" fill="#2c2516" stroke="#ffca28" stroke-width="1.2"/>
+  <text x="160" y="154" fill="#ffd54f" font-size="11" font-weight="700" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" text-anchor="middle">从颈部以下裁剪</text>
+
+  <!-- Retained outfit & pose region -->
+  <rect x="24" y="164" width="272" height="162" rx="8" fill="#1c2c2b" fill-opacity="0.65" stroke="#4db6ac" stroke-width="1.8"/>
+  <!-- Stylized torso/outfit outline -->
+  <path d="M124,186 L196,186 L210,248 L194,306 L126,306 L110,248 Z" fill="#263d3b" stroke="#80cbc4" stroke-width="1.8"/>
+  <path d="M144,186 L160,204 L176,186" fill="none" stroke="#80cbc4" stroke-width="1.8"/>
+  <text x="160" y="246" fill="#b2dfdb" font-size="13" font-weight="700" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" text-anchor="middle">仅保留颈下区域</text>
+  <text x="160" y="268" fill="#80cbc4" font-size="11" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" text-anchor="middle">服装剪裁 · 材质 · 姿势 · 座椅</text>
+
+  <!-- Parameter pill -->
+  <rect x="24" y="340" width="272" height="58" rx="8" fill="#0f131d"/>
+  <text x="160" y="361" fill="#e0f2f1" font-size="11.5" font-weight="700" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" text-anchor="middle">keep the same subject · 强度 0.72</text>
+  <text x="160" y="381" fill="#9aa8cc" font-size="10.5" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" text-anchor="middle">allow subject if useful（自备无版权图放入）</text>
+</svg>

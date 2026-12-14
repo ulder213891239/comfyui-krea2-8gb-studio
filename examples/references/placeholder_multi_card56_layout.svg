@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141824"/>
+      <stop offset="100%" stop-color="#1e2436"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#ffd97d" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ffd97d" stop-opacity="0.0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="480" height="300" rx="14" fill="url(#bg)"/>
+  <rect x="8" y="8" width="464" height="284" rx="10" fill="none" stroke="#3b4566" stroke-width="1.5" stroke-dasharray="6 5"/>
+
+  <!-- Top window light cue -->
+  <polygon points="150,26 360,26 420,165 90,165" fill="url(#sun)"/>
+  <rect x="155" y="22" width="200" height="16" rx="4" fill="#2b334d" stroke="#ffd97d" stroke-opacity="0.45"/>
+  <text x="255" y="34" fill="#ffe29a" font-size="10" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" text-anchor="middle">SUNLIT WINDOW / AMBIENT LIGHT</text>
+
+  <!-- 4 character zone boxes matching the actual 1920x1088 composition -->
+  <rect x="26" y="70" width="110" height="150" rx="8" fill="#252d45" fill-opacity="0.88" stroke="#64b5f6" stroke-width="1.6"/>
+  <text x="81" y="138" fill="#90caf9" font-size="13" font-weight="700" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" text-anchor="middle">Input 1</text>
+  <text x="81" y="158" fill="#c5d1eb" font-size="11" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" text-anchor="middle">左前景主体</text>
+
+  <rect x="148" y="54" width="112" height="92" rx="8" fill="#252d45" fill-opacity="0.88" stroke="#ffb74d" stroke-width="1.6"/>
+  <text x="204" y="95" fill="#ffcc80" font-size="13" font-weight="700" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" text-anchor="middle">Input 2</text>
+  <text x="204" y="114" fill="#c5d1eb" font-size="11" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" text-anchor="middle">中后沙发区</text>
+
+  <rect x="288" y="54" width="114" height="96" rx="8" fill="#252d45" fill-opacity="0.88" stroke="#ce93d8" stroke-width="1.6"/>
+  <text x="345" y="97" fill="#e1bee7" font-size="13" font-weight="700" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" text-anchor="middle">Input 3</text>
+  <text x="345" y="116" fill="#c5d1eb" font-size="11" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" text-anchor="middle">右上方站姿</text>
+
+  <rect x="314" y="160" width="134" height="72" rx="8" fill="#252d45" fill-opacity="0.88" stroke="#80cbc4" stroke-width="1.6"/>
+  <text x="381" y="191" fill="#b2dfdb" font-size="13" font-weight="700" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" text-anchor="middle">Input 4</text>
+  <text x="381" y="210" fill="#c5d1eb" font-size="11" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" text-anchor="middle">右下方坐姿</text>
+
+  <!-- Center table cue -->
+  <rect x="176" y="162" width="114" height="58" rx="6" fill="#1b2133" stroke="#536087" stroke-dasharray="4 3"/>
+  <text x="233" y="195" fill="#7c8bb5" font-size="10" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" text-anchor="middle">PROPS / TABLE</text>
+
+  <!-- Footer legend -->
+  <rect x="18" y="242" width="444" height="42" rx="8" fill="#0f131d" fill-opacity="0.9"/>
+  <text x="240" y="260" fill="#eef2ff" font-size="12" font-weight="700" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" text-anchor="middle">自备构图与光影参考图占位（Card 5 / Card 6）</text>
+  <text x="240" y="276" fill="#9aa8cc" font-size="10.5" font-family="system-ui, -apple-system, 'Microsoft YaHei', sans-serif" text-anchor="middle">Card 5: framing 0.55 (early layout only)  ·  Card 6: style 0.78 (avoid subject)</text>
+</svg>
