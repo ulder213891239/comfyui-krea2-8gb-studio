@@ -1,0 +1,1854 @@
+{
+  "last_node_id": 35,
+  "last_link_id": 33,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MarkdownNote",
+      "pos": [
+        40,
+        420
+      ],
+      "size": [
+        400,
+        440
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "title": "📖 4人同框防串色 & 防过度烘焙铁律",
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "widgets_values": [
+        "## 👥 4 角色 6 卡单 Pass 黄金工作流\n\n### 防串色核心\n1. **卡 1~4 务必用纯白底单人立绘**（各 `0.90`），去掉多余背景和雕像杂物；\n2. **绿色编码节点的 `Balance strong cards` 必须保持 `off - use my values`**（否则 6 卡会被压扁到 0.35x 丢脸！）；\n3. **提示词必须显式分区绑定 `Input 1` / `Input 2` / `Input 3` / `Input 4`**，且发色/衣色必须严格对照原图写。\n\n### 防过度烘焙铁律\n- 明亮清透日系多人图 **只跑 1920×1088 单 Pass 即为巅峰画质**（不要再接 Krea 2 二次图生图，否则线条会变粗发黑）；如需 4K 直接送 `03_SeedVR2` 纯像素超分！"
+      ],
+      "color": "#2a363b",
+      "bgcolor": "#1e2428"
+    },
+    {
+      "id": 2,
+      "type": "UNETLoader",
+      "pos": [
+        40,
+        80
+      ],
+      "size": [
+        400,
+        82
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "title": "🧠 Krea 2 主底模（可切 CatTower INT4 / DaSiWa INT8 / FP8）",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "krea2_cat_tower_turbo_int4_convrot_v1.0.safetensors",
+        "default"
+      ],
+      "color": "#233",
+      "bgcolor": "#355"
+    },
+    {
+      "id": 3,
+      "type": "CLIPLoader",
+      "pos": [
+        40,
+        195
+      ],
+      "size": [
+        400,
+        106
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "title": "👁️ Qwen3-VL-4B 多模态编码器",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3vl_4b_fp8_scaled.safetensors",
+        "krea2",
+        "default"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "VAELoader",
+      "pos": [
+        40,
+        335
+      ],
+      "size": [
+        400,
+        58
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "title": "🎞️ Qwen Image VAE（铁律不可换）",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            32
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "qwen_image_vae.safetensors"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        490,
+        80
+      ],
+      "size": [
+        360,
+        82
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "title": "LoRA 1: 极光旧梦 v1.1",
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "krea2_auroraNostalgia(极光旧梦)-AURORAL-1.1.safetensors",
+        0.55
+      ]
+    },
+    {
+      "id": 6,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        490,
+        180
+      ],
+      "size": [
+        360,
+        82
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "title": "LoRA 2: wlop",
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "wlop_c1-st4000.safetensors",
+        0.35
+      ]
+    },
+    {
+      "id": 7,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        490,
+        280
+      ],
+      "size": [
+        360,
+        82
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "title": "LoRA 3: Rella",
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "Krea2Rella_c1-st8000.safetensors",
+        0.35
+      ]
+    },
+    {
+      "id": 8,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        490,
+        380
+      ],
+      "size": [
+        360,
+        82
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "title": "LoRA 4: light",
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "light_c1-st2000.safetensors",
+        0.3
+      ]
+    },
+    {
+      "id": 9,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        490,
+        480
+      ],
+      "size": [
+        360,
+        82
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "title": "LoRA 5: z3zz4",
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            6
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "z3zz4-k2-4_c1-st5000.safetensors",
+        0.3
+      ]
+    },
+    {
+      "id": 10,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        490,
+        580
+      ],
+      "size": [
+        360,
+        82
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "title": "LoRA 6: Afterlight 光感",
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "Afterlight_v1.safetensors",
+        0.35
+      ]
+    },
+    {
+      "id": 11,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        490,
+        680
+      ],
+      "size": [
+        360,
+        82
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "title": "LoRA 7: Detailer 精修",
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "Detailer-KREA2.safetensors",
+        0.3
+      ]
+    },
+    {
+      "id": 12,
+      "type": "Krea2T-Enhancer-Advanced",
+      "pos": [
+        490,
+        795
+      ],
+      "size": [
+        360,
+        130
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "title": "🎯 Krea2T 文本增强器（零耗时纠错Buff）",
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            21,
+            23
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Krea2T-Enhancer-Advanced"
+      },
+      "widgets_values": [
+        true,
+        1.15,
+        1.1,
+        false
+      ],
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 13,
+      "type": "LoadImage",
+      "pos": [
+        900,
+        80
+      ],
+      "size": [
+        260,
+        310
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "title": "📷 角色1 (Input 1: 女主角)",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            9
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "char1_white_bg.png",
+        "image"
+      ]
+    },
+    {
+      "id": 14,
+      "type": "KGKrea2ImageGuideCardV11",
+      "pos": [
+        1190,
+        80
+      ],
+      "size": [
+        340,
+        490
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "title": "🎴 引导卡: 角色1 (Input 1: 女主角)",
+      "inputs": [
+        {
+          "name": "Reference image",
+          "type": "IMAGE",
+          "link": 9
+        }
+      ],
+      "outputs": [
+        {
+          "name": "guide_card",
+          "type": "KG_KREA_REFERENCE",
+          "links": [
+            16
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KGKrea2ImageGuideCardV11"
+      },
+      "widgets_values": [
+        0.9,
+        "keep the same subject",
+        "overall image",
+        "use image as-is",
+        1.0,
+        1.0,
+        "use stack setting",
+        "use stack setting",
+        "preserve same subject",
+        1.0,
+        1.0,
+        3.0,
+        1.0,
+        1.0,
+        "toward this image",
+        "recipe decides",
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": 15,
+      "type": "LoadImage",
+      "pos": [
+        900,
+        610
+      ],
+      "size": [
+        260,
+        310
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "title": "📷 角色2 (Input 2: 猫娘)",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            10
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "char2_white_bg.png",
+        "image"
+      ]
+    },
+    {
+      "id": 16,
+      "type": "KGKrea2ImageGuideCardV11",
+      "pos": [
+        1190,
+        610
+      ],
+      "size": [
+        340,
+        490
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "title": "🎴 引导卡: 角色2 (Input 2: 猫娘)",
+      "inputs": [
+        {
+          "name": "Reference image",
+          "type": "IMAGE",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "guide_card",
+          "type": "KG_KREA_REFERENCE",
+          "links": [
+            17
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KGKrea2ImageGuideCardV11"
+      },
+      "widgets_values": [
+        0.9,
+        "keep the same subject",
+        "overall image",
+        "use image as-is",
+        1.0,
+        1.0,
+        "use stack setting",
+        "use stack setting",
+        "preserve same subject",
+        1.0,
+        1.0,
+        3.0,
+        1.0,
+        1.0,
+        "toward this image",
+        "recipe decides",
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": 17,
+      "type": "LoadImage",
+      "pos": [
+        900,
+        1140
+      ],
+      "size": [
+        260,
+        310
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "title": "📷 角色3 (Input 3: 假小子)",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            11
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "char3_white_bg.png",
+        "image"
+      ]
+    },
+    {
+      "id": 18,
+      "type": "KGKrea2ImageGuideCardV11",
+      "pos": [
+        1190,
+        1140
+      ],
+      "size": [
+        340,
+        490
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "title": "🎴 引导卡: 角色3 (Input 3: 假小子)",
+      "inputs": [
+        {
+          "name": "Reference image",
+          "type": "IMAGE",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "guide_card",
+          "type": "KG_KREA_REFERENCE",
+          "links": [
+            18
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KGKrea2ImageGuideCardV11"
+      },
+      "widgets_values": [
+        0.9,
+        "keep the same subject",
+        "overall image",
+        "use image as-is",
+        1.0,
+        1.0,
+        "use stack setting",
+        "use stack setting",
+        "preserve same subject",
+        1.0,
+        1.0,
+        3.0,
+        1.0,
+        1.0,
+        "toward this image",
+        "recipe decides",
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": 19,
+      "type": "LoadImage",
+      "pos": [
+        900,
+        1670
+      ],
+      "size": [
+        260,
+        310
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "title": "📷 角色4 (Input 4: JK)",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            12
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "char4_white_bg.png",
+        "image"
+      ]
+    },
+    {
+      "id": 20,
+      "type": "KGKrea2ImageGuideCardV11",
+      "pos": [
+        1190,
+        1670
+      ],
+      "size": [
+        340,
+        490
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "title": "🎴 引导卡: 角色4 (Input 4: JK)",
+      "inputs": [
+        {
+          "name": "Reference image",
+          "type": "IMAGE",
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "name": "guide_card",
+          "type": "KG_KREA_REFERENCE",
+          "links": [
+            19
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KGKrea2ImageGuideCardV11"
+      },
+      "widgets_values": [
+        0.9,
+        "keep the same subject",
+        "overall image",
+        "use image as-is",
+        1.0,
+        1.0,
+        "use stack setting",
+        "use stack setting",
+        "preserve same subject",
+        1.0,
+        1.0,
+        3.0,
+        1.0,
+        1.0,
+        "toward this image",
+        "recipe decides",
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": 21,
+      "type": "LoadImage",
+      "pos": [
+        1600,
+        700
+      ],
+      "size": [
+        260,
+        310
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "title": "📷 【可选】卡5: 构图机位 (仅前期)",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            13
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "layout_ref_5.png",
+        "image"
+      ]
+    },
+    {
+      "id": 22,
+      "type": "KGKrea2ImageGuideCardV11",
+      "pos": [
+        1890,
+        700
+      ],
+      "size": [
+        340,
+        490
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "title": "🎴 引导卡: 【可选】卡5: 构图机位 (仅前期)",
+      "inputs": [
+        {
+          "name": "Reference image",
+          "type": "IMAGE",
+          "link": 13
+        }
+      ],
+      "outputs": [
+        {
+          "name": "guide_card",
+          "type": "KG_KREA_REFERENCE",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KGKrea2ImageGuideCardV11"
+      },
+      "widgets_values": [
+        0.52,
+        "copy the camera framing",
+        "overall image",
+        "use image as-is",
+        1.0,
+        1.0,
+        "use stack setting",
+        "use stack setting",
+        "avoid copying subject",
+        1.0,
+        1.0,
+        3.0,
+        1.0,
+        1.0,
+        "toward this image",
+        "early layout only",
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": 23,
+      "type": "LoadImage",
+      "pos": [
+        1600,
+        1230
+      ],
+      "size": [
+        260,
+        310
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "title": "📷 【可选】卡6: 整体画风",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            14
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "style_ref_6.png",
+        "image"
+      ]
+    },
+    {
+      "id": 24,
+      "type": "KGKrea2ImageGuideCardV11",
+      "pos": [
+        1890,
+        1230
+      ],
+      "size": [
+        340,
+        490
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "title": "🎴 引导卡: 【可选】卡6: 整体画风",
+      "inputs": [
+        {
+          "name": "Reference image",
+          "type": "IMAGE",
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "name": "guide_card",
+          "type": "KG_KREA_REFERENCE",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KGKrea2ImageGuideCardV11"
+      },
+      "widgets_values": [
+        0.75,
+        "suggest the visual style",
+        "overall image",
+        "use image as-is",
+        1.0,
+        1.0,
+        "use stack setting",
+        "use stack setting",
+        "avoid copying subject",
+        1.0,
+        1.0,
+        3.0,
+        1.0,
+        1.0,
+        "toward this image",
+        "recipe decides",
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": 25,
+      "type": "KGTextEncodeKreaImageReferencesV11",
+      "pos": [
+        1600,
+        80
+      ],
+      "size": [
+        480,
+        520
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "title": "✍️ V11 参考图 + 长提示词编码（写 Input 1/2...）",
+      "inputs": [
+        {
+          "name": "Krea CLIP",
+          "type": "CLIP",
+          "link": 15
+        },
+        {
+          "name": "Reference 1 guide card",
+          "type": "KG_KREA_REFERENCE",
+          "link": 16
+        },
+        {
+          "name": "Reference 2 guide card",
+          "type": "KG_KREA_REFERENCE",
+          "link": 17
+        },
+        {
+          "name": "Reference 3 guide card",
+          "type": "KG_KREA_REFERENCE",
+          "link": 18
+        },
+        {
+          "name": "Reference 4 guide card",
+          "type": "KG_KREA_REFERENCE",
+          "link": 19
+        },
+        {
+          "name": "Reference 5 guide card",
+          "type": "KG_KREA_REFERENCE",
+          "link": null
+        },
+        {
+          "name": "Reference 6 guide card",
+          "type": "KG_KREA_REFERENCE",
+          "link": null
+        },
+        {
+          "name": "Reference 7 guide card",
+          "type": "KG_KREA_REFERENCE",
+          "link": null
+        },
+        {
+          "name": "Reference 8 guide card",
+          "type": "KG_KREA_REFERENCE",
+          "link": null
+        },
+        {
+          "name": "Reference 9 guide card",
+          "type": "KG_KREA_REFERENCE",
+          "link": null
+        },
+        {
+          "name": "Reference 10 guide card",
+          "type": "KG_KREA_REFERENCE",
+          "link": null
+        },
+        {
+          "name": "Reference 11 guide card",
+          "type": "KG_KREA_REFERENCE",
+          "link": null
+        },
+        {
+          "name": "Reference 12 guide card",
+          "type": "KG_KREA_REFERENCE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "links": [
+            20
+          ]
+        },
+        {
+          "name": "stack_report",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "name": "prepared_references",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KGTextEncodeKreaImageReferencesV11"
+      },
+      "widgets_values": [
+        "w10p, Bright airy sunlit theatrical 2D anime key visual wide group illustration of four distinct anime girls relaxing together inside a warm cozy afternoon living room with large sunlit floor-to-ceiling windows, pastel cushions, wooden coffee table with snacks and teacups. On the far left sofa sits the girl from Input 1 in her exact outfit and hairstyle smiling warmly; at center-left perches the catgirl from Input 2 with her exact cat ears, hair, and outfit playfully leaning forward; at center-right leans the cool short ink-black-haired tomboy from Input 3 with lavender eyes wearing her exact all-white hooded techwear jacket, white crop top, and white asymmetric skirt; on the far right sits the schoolgirl from Input 4 in her exact JK uniform and hairstyle laughing cheerfully. Soft golden afternoon sunbeams streaming through sheer white curtains, crisp clean fine 2D anime ink linework, bright pastel color harmony, four distinct faces clearly visible and well-lit, zero merged limbs, clean hands.",
+        1.15,
+        "artist friendly - soft at low values",
+        "high - more exact (512)",
+        "keep full image shape",
+        "smart per-card timing",
+        0.4,
+        "gentle guard - keep my prompt words",
+        "off - use my values",
+        "reuse between runs - faster tuning"
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 26,
+      "type": "easy cleanGpuUsed",
+      "pos": [
+        2110,
+        140
+      ],
+      "size": [
+        260,
+        50
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "title": "🧹 清显存（编码后释放 Qwen3-VL）",
+      "inputs": [
+        {
+          "name": "anything",
+          "type": "*",
+          "link": 20
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": [
+            24
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "easy cleanGpuUsed"
+      }
+    },
+    {
+      "id": 27,
+      "type": "EmptySD3LatentImage",
+      "pos": [
+        2440,
+        80
+      ],
+      "size": [
+        290,
+        106
+      ],
+      "flags": {},
+      "order": 26,
+      "mode": 0,
+      "title": "📐 画布尺寸 (1920×1088)",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            22
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptySD3LatentImage"
+      },
+      "widgets_values": [
+        1920,
+        1088,
+        1
+      ]
+    },
+    {
+      "id": 28,
+      "type": "Krea2TurboReferenceSigmaSchedulerFromLatent",
+      "pos": [
+        2440,
+        220
+      ],
+      "size": [
+        330,
+        106
+      ],
+      "flags": {},
+      "order": 27,
+      "mode": 0,
+      "title": "⚡ Turbo 专用 Sigma（8步极速）",
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 21
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "link": 22
+        }
+      ],
+      "outputs": [
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "links": [
+            28
+          ]
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "links": [
+            29
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Krea2TurboReferenceSigmaSchedulerFromLatent"
+      },
+      "widgets_values": [
+        8,
+        1.0
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 29,
+      "type": "RandomNoise",
+      "pos": [
+        2440,
+        360
+      ],
+      "size": [
+        290,
+        82
+      ],
+      "flags": {},
+      "order": 28,
+      "mode": 0,
+      "title": "🎲 随机种子",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [
+            25
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RandomNoise"
+      },
+      "widgets_values": [
+        20261808,
+        "randomize"
+      ]
+    },
+    {
+      "id": 30,
+      "type": "BasicGuider",
+      "pos": [
+        2440,
+        475
+      ],
+      "size": [
+        290,
+        66
+      ],
+      "flags": {},
+      "order": 29,
+      "mode": 0,
+      "title": "🧭 BasicGuider (CFG=1.0)",
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 23
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 24
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            26
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "BasicGuider"
+      }
+    },
+    {
+      "id": 31,
+      "type": "KSamplerSelect",
+      "pos": [
+        2440,
+        575
+      ],
+      "size": [
+        290,
+        58
+      ],
+      "flags": {},
+      "order": 30,
+      "mode": 0,
+      "title": "⚙️ 采样器（推荐 er_sde）",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "links": [
+            27
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSamplerSelect"
+      },
+      "widgets_values": [
+        "er_sde"
+      ]
+    },
+    {
+      "id": 32,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        2810,
+        220
+      ],
+      "size": [
+        300,
+        146
+      ],
+      "flags": {},
+      "order": 31,
+      "mode": 0,
+      "title": "🚀 高速采样器（8步≈95秒 / 6步≈75秒）",
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 25
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 26
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 27
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 28
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 29
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            30
+          ]
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SamplerCustomAdvanced"
+      },
+      "color": "#233",
+      "bgcolor": "#355"
+    },
+    {
+      "id": 33,
+      "type": "easy cleanGpuUsed",
+      "pos": [
+        2810,
+        410
+      ],
+      "size": [
+        290,
+        50
+      ],
+      "flags": {},
+      "order": 32,
+      "mode": 0,
+      "title": "🧹 清显存（采样后释放主模型）",
+      "inputs": [
+        {
+          "name": "anything",
+          "type": "*",
+          "link": 30
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": [
+            31
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "easy cleanGpuUsed"
+      }
+    },
+    {
+      "id": 34,
+      "type": "VAEDecodeTiled",
+      "pos": [
+        3150,
+        220
+      ],
+      "size": [
+        310,
+        150
+      ],
+      "flags": {},
+      "order": 33,
+      "mode": 0,
+      "title": "🎞️ 分块解码（8G显存防爆）",
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 31
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 32
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            33
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecodeTiled"
+      },
+      "widgets_values": [
+        512,
+        64,
+        64,
+        8
+      ]
+    },
+    {
+      "id": 35,
+      "type": "SaveImage",
+      "pos": [
+        3150,
+        410
+      ],
+      "size": [
+        360,
+        320
+      ],
+      "flags": {},
+      "order": 34,
+      "mode": 0,
+      "title": "💾 保存高清成图",
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 33
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "Krea2_Studio/08_multi4_SinglePass_1920"
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      5,
+      0,
+      "MODEL"
+    ],
+    [
+      2,
+      5,
+      0,
+      6,
+      0,
+      "MODEL"
+    ],
+    [
+      3,
+      6,
+      0,
+      7,
+      0,
+      "MODEL"
+    ],
+    [
+      4,
+      7,
+      0,
+      8,
+      0,
+      "MODEL"
+    ],
+    [
+      5,
+      8,
+      0,
+      9,
+      0,
+      "MODEL"
+    ],
+    [
+      6,
+      9,
+      0,
+      10,
+      0,
+      "MODEL"
+    ],
+    [
+      7,
+      10,
+      0,
+      11,
+      0,
+      "MODEL"
+    ],
+    [
+      8,
+      11,
+      0,
+      12,
+      0,
+      "MODEL"
+    ],
+    [
+      9,
+      13,
+      0,
+      14,
+      0,
+      "IMAGE"
+    ],
+    [
+      10,
+      15,
+      0,
+      16,
+      0,
+      "IMAGE"
+    ],
+    [
+      11,
+      17,
+      0,
+      18,
+      0,
+      "IMAGE"
+    ],
+    [
+      12,
+      19,
+      0,
+      20,
+      0,
+      "IMAGE"
+    ],
+    [
+      13,
+      21,
+      0,
+      22,
+      0,
+      "IMAGE"
+    ],
+    [
+      14,
+      23,
+      0,
+      24,
+      0,
+      "IMAGE"
+    ],
+    [
+      15,
+      3,
+      0,
+      25,
+      0,
+      "CLIP"
+    ],
+    [
+      16,
+      14,
+      0,
+      25,
+      1,
+      "KG_KREA_REFERENCE"
+    ],
+    [
+      17,
+      16,
+      0,
+      25,
+      2,
+      "KG_KREA_REFERENCE"
+    ],
+    [
+      18,
+      18,
+      0,
+      25,
+      3,
+      "KG_KREA_REFERENCE"
+    ],
+    [
+      19,
+      20,
+      0,
+      25,
+      4,
+      "KG_KREA_REFERENCE"
+    ],
+    [
+      20,
+      25,
+      0,
+      26,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      21,
+      12,
+      0,
+      28,
+      0,
+      "MODEL"
+    ],
+    [
+      22,
+      27,
+      0,
+      28,
+      1,
+      "LATENT"
+    ],
+    [
+      23,
+      12,
+      0,
+      30,
+      0,
+      "MODEL"
+    ],
+    [
+      24,
+      26,
+      0,
+      30,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      25,
+      29,
+      0,
+      32,
+      0,
+      "NOISE"
+    ],
+    [
+      26,
+      30,
+      0,
+      32,
+      1,
+      "GUIDER"
+    ],
+    [
+      27,
+      31,
+      0,
+      32,
+      2,
+      "SAMPLER"
+    ],
+    [
+      28,
+      28,
+      0,
+      32,
+      3,
+      "SIGMAS"
+    ],
+    [
+      29,
+      28,
+      1,
+      32,
+      4,
+      "LATENT"
+    ],
+    [
+      30,
+      32,
+      0,
+      33,
+      0,
+      "LATENT"
+    ],
+    [
+      31,
+      33,
+      0,
+      34,
+      0,
+      "LATENT"
+    ],
+    [
+      32,
+      4,
+      0,
+      34,
+      1,
+      "VAE"
+    ],
+    [
+      33,
+      34,
+      0,
+      35,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "① 主底模 + Hybrid+Polish 7-LoRA 栈",
+      "bounding": [
+        20,
+        20,
+        830,
+        960
+      ],
+      "color": "#2b4c7e",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "② 4 位白底角色参考卡区",
+      "bounding": [
+        880,
+        20,
+        690,
+        2170
+      ],
+      "color": "#4a3f78",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "③ 编码区 + 可选构图/画风卡（拖线连 Ref 5/6）",
+      "bounding": [
+        1580,
+        20,
+        820,
+        1740
+      ],
+      "color": "#2e6b4e",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "④ 1920×1088 单 Pass 防过烘采样",
+      "bounding": [
+        2420,
+        20,
+        1110,
+        720
+      ],
+      "color": "#7a5230",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.65,
+      "offset": [
+        100,
+        80
+      ]
+    }
+  },
+  "version": 0.4
+}

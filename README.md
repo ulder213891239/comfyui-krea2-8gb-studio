@@ -1,0 +1,136 @@
+# ComfyUI Krea 2 — 8GB 显存实战工作流与避坑指南
+
+> 在 **RTX 4060 (8GB VRAM) + 16GB RAM** 上跑出剧场版 2D 动漫主视觉、多角色零串色同框、头身解耦无冲突换装与美术馆级超现实海报的完整实战经验库。
+
+本项目整理自数百次真实 A/B 对比测试，包含 **7 套即插即用 ComfyUI 工作流 JSON**、**5 篇深度避坑手册**、**CLI 自动化脚本** 以及可直接装进 AI Coding Agent 的 **通用版 Skill**。所有耗时与显存数据均基于本地 8GB 显卡实测，无云端 API 依赖。
+
+---
+
+## 核心亮点与实测数据
+
+| 维度 | 常规配置 | 本项目实战方案 | 收益 |
+| :--- | :--- | :--- | :--- |
+| **8GB 显存单图耗时** (`1088×1440`, 7 LoRA) | Official FP8 + 12 步 `simple`：**~250 秒** | **Cat Tower INT4** (`7.50 GB`) + **Turbo Sigma `er_sde` 8 步**：**~95 秒** | **提速 2.63×**，画质零下降（6 步极速抽卡仅 **75 秒**） |
+| **16GB 内存防 OOM** | 默认启动易爆内存卡死 | `--use-ck-attention --vram-headroom 0.6 --disable-pinned-memory --fast-disk --cache-none` + 节点间 `easy cleanGpuUsed` | 8GB 显存稳控 **≤7.4 GB**，16GB 内存连续跑图不崩 |
+| **单人/多人参考图** | 单卡高权重易多肢体；多卡易串色/过烘 | `krea-reference` V11 **1B 双卡** / **1B-Multi 4 角色 6 卡防过烘单 Pass** | 4 人同框零串色，亮色粉彩画质更通透且耗时减半 |
+| **无冲突换装** | 两张全身图硬塞导致旧衣打架+换脸 | **1B-Swap 头身解耦 4 卡**（仅头部卡 `1.00` + 颈下服装卡 `0.72` + 构图 + 光影） | 零旧衣残留、零换脸漂移 |
+| **风格边界突破** | 二次元 LoRA 叠挂压死非动漫风格 | **NeoObscura 1.15 低布局锁**（单挂 `1.15` + V11 释放布局与画风） | 从动漫白底立绘直接转化为红黑分割超现实厚涂海报 |
+| **局部修手 / 清除幽灵** | 盲裁局部重绘导致物体膨胀失真 | **全画布原尺寸 `SetLatentNoiseMask + DifferentialDiffusion` + 原图无损贴回** | 100% 保留未遮罩区域像素，零接缝修复手指与角落残影 |
+
+---
+
+## 实测样张展示（均由本地 RTX 4060 8GB 直出）
+
+| ⚡ 95 秒极速主力：`Cat Tower INT4` + `Hybrid+Polish` (8 步) | 🦇 暗黑哥特深度：`DaSiWa V3 INT8` + `Hybrid+Polish` (210s) |
+| :---: | :---: |
+| <img src="assets/01_cattower_int4_95s_8step_angel.webp" width="420" /> | <img src="assets/02_dasiwa_v3_int8_gothic_throne.webp" width="420" /> |
+| *工作流 `01`：`1088×1440`，7 LoRA，Turbo Sigma `er_sde` 8 步，**95.2 秒*** | *暗金天鹅绒与哥特光影首选底模（切底模即可复用工作流 `01`）* |
+
+| 🃏 暗金逆光两遍：`1B` 双卡 + `Plan C` (`1440×1920`) | 🎨 超现实厚涂海报：`NeoObscura 1.15` + V11 低布局锁 |
+| :---: | :---: |
+| <img src="assets/03_planC_1B_dualcard_tarot.webp" width="420" /> | <img src="assets/05_neoobscura_115_poster.webp" width="420" /> |
+| *工作流 `05` 配方：Pass 1 混合锁结构，Pass 2 单挂极光旧梦上釉* | *工作流 `04`：打破动漫立绘束缚的红黑视觉分割海报* |
+
+| 🌙 夜景清透质感：`Cat Tower INT4` + `Hybrid+Polish` |
+| :---: |
+| <img src="assets/06_cattower_int4_moonlit_flute.webp" width="420" /> |
+| *月夜竹林与金线刺绣细节，INT4 量化下依旧保持极高锐度* |
+
+### 👥 4 角色 6 卡同框：`1B-Multi` 防过度烘焙单 Pass (`1920×1088`)
+
+<p align="center">
+  <img src="assets/04_1B_multi_4char_6card_singlepass.webp" width="860" />
+</p>
+
+*工作流 `03`：4 张纯白底角色卡（各 `0.90`）+ `Balance strong cards = off`，A/B 实测证明亮色粉彩多人场景**止步 Pass 1** 比任何两遍重绘更通透、线条更细腻。*
+
+---
+
+## 仓库目录结构
+
+```text
+comfyui-krea2-8gb-studio/
+├── docs/                                         # 5 篇实测避坑与方法论文档
+│   ├── 01_hardware_and_vram_8gb.md               # 8G 显存 / 16G 内存启动红线 & 跨 VAE 像素域铁律
+│   ├── 02_speed_and_models_benchmark.md          # 250s -> 95s 极速方案 & 底模实测横评
+│   ├── 03_lora_recipes_and_ab_tests.md           # LoRA 配方矩阵、Turbo 低权重法则与淘汰清单
+│   ├── 04_reference_multichar_swap_inpaint.md    # V11 单人 / 4人同框 / 头身解耦换装 / 草图 / 无痕修手
+│   └── 05_prompt_engineering_cfg1.md             # Krea 2 (cfg=1.0) 美术导演级长提示词指南
+├── workflows/                                    # 7 套自研 ComfyUI 工作流 JSON（内置中文节点说明）
+│   ├── 01_极速95秒_单人参考图_CatTower_INT4_HybridPolish.json
+│   ├── 02_零冲突换装_1B_Swap_头身解耦4卡.json
+│   ├── 03_多人同框_1B_Multi_4角色6卡_防过烘单Pass.json
+│   ├── 04_超现实厚涂海报_NeoObscura_115_低布局锁.json
+│   ├── 05_planC_暗金逆光两遍_2304.json
+│   ├── 06_planB_明亮粉彩单遍_1920.json
+│   └── 07_HybridPolish_CatTowerINT4_默认单遍.json
+├── scripts/
+│   ├── run_krea2.py                              # CLI 命令行一键提交/查询脚本（支持自定义地址与配方）
+│   ├── export_workflows.py                       # 从配方自动导出 ComfyUI UI 格式工作流 JSON
+│   └── launch_comfyui_8gb_16gb.bat               # Windows 8GB 显存 + 16GB 内存防爆启动脚本模板
+└── agent-skill/
+    └── comfyui-krea2-studio/SKILL.md             # AI Agent（Claude Code / Antigravity / Cursor）通用版 Skill
+```
+
+---
+
+## 快速上手（5 分钟跑通）
+
+### 1. 环境与必备插件
+
+- **ComfyUI 版本**：建议 `>= 0.46.0`（支持 `comfy_kitchen` CUDA INT4/INT8 量化加速）
+- **必备自定义节点**（放进 `ComfyUI/custom_nodes/`）：
+  1. [`ComfyUI-Easy-Use`](https://github.com/yolain/ComfyUI-Easy-Use) — 提供 `easy cleanGpuUsed`，8GB 显存不爆的核心护栏
+  2. [`krea-reference`](https://github.com/kgilper/krea-reference) — V11 多图参考卡（单人、多人同框、头身解耦换装核心）
+  3. [`ComfyUI-Krea2-Enhancer`](https://github.com/K3nt3L/ComfyUI-Krea2-Enhancer) — 提供 `Krea2TurboReferenceSigmaSchedulerFromLatent`（95 秒提速核心）与 `Krea2T-Enhancer-Advanced`
+  4. *(可选)* [`comfyui-krea2-controlnetPlus`](https://github.com/tori29umai0123/comfyui-krea2-controlnetPlus) — 手绘草图/轮廓构图引导
+
+### 2. 基础模型清单
+
+| 类型 | 放置目录 | 推荐文件名 | 用途 |
+| :--- | :--- | :--- | :--- |
+| **主底模 (极速主力)** | `models/diffusion_models/` | `krea2_cat_tower_turbo_int4_convrot_v1.0.safetensors` (7.50 GB) | 8GB 显存 95s 极速主力，清透日系首选（HF: `nukomasshigura/Krea2-Cat-Tower`） |
+| **主底模 (暗黑哥特)** | `models/diffusion_models/` | `DasiwaKrea2TurboRaw_darkdesireV3TurboUC_int8.safetensors` (12.84 GB) | 暗金/哥特/厚重天鹅绒光影首选（HF: `releaseworthy/dasiwa-krea2-turbo-int8`） |
+| **主底模 (官方基准)** | `models/diffusion_models/` | `krea2_turbo_fp8.safetensors` (12.01 GB) | 官方 FP8 基准模型 |
+| **文本编码器** | `models/text_encoders/` | `qwen3vl_4b_fp8_scaled.safetensors` | Krea 2 专用（`CLIPLoader` 选 `type=krea2`） |
+| **VAE** | `models/vae/` | `qwen_image_vae.safetensors` | Krea 2 专用（严禁与 MOSS 的 `flux2-vae` 混连潜空间） |
+
+> 完整 LoRA 清单与来源详见 [`docs/03_lora_recipes_and_ab_tests.md`](docs/03_lora_recipes_and_ab_tests.md)。
+
+### 3. 启动 ComfyUI（8GB VRAM + 16GB RAM 稳妥档）
+
+```bash
+python main.py --port 8188 --use-ck-attention --vram-headroom 0.6 --disable-pinned-memory --fast-disk --cache-none
+```
+
+或直接使用 [`scripts/launch_comfyui_8gb_16gb.bat`](scripts/launch_comfyui_8gb_16gb.bat)。
+
+### 4. 导入工作流或使用 CLI 跑图
+
+- **GUI 方式**：将 `workflows/` 下的 `.json` 直接拖进 ComfyUI 网页，或复制到 `ComfyUI/user/default/workflows/` 后在侧边栏打开。
+- **CLI 方式**：
+
+```bash
+# 检查本地 ComfyUI 服务状态与剩余显存
+python scripts/run_krea2.py --check
+
+# 使用 Hybrid+Polish + Cat Tower INT4 跑图（支持环境变量 COMFYUI_URL / COMFYUI_OUTPUT_DIR）
+python scripts/run_krea2.py --recipe hybridPolish --prompt-file my_prompt.txt --prefix Krea2/my_shot
+```
+
+---
+
+## 按场景选择工作流与文档
+
+- **第一次配 8GB 显卡环境 / 总是 OOM 闪退** → 先看 [`docs/01_hardware_and_vram_8gb.md`](docs/01_hardware_and_vram_8gb.md)
+- **嫌 FP8 跑图太慢（4 分钟一张）想压缩到 95 秒** → 看 [`docs/02_speed_and_models_benchmark.md`](docs/02_speed_and_models_benchmark.md) + 用工作流 `01`
+- **选 LoRA 权重、总把画面烘糊 / 变油腻 2.5D** → 看 [`docs/03_lora_recipes_and_ab_tests.md`](docs/03_lora_recipes_and_ab_tests.md)
+- **想做单人锁脸、4 人同框、无冲突换装、修手** → 看 [`docs/04_reference_multichar_swap_inpaint.md`](docs/04_reference_multichar_swap_inpaint.md) + 用工作流 `01` / `02` / `03`
+- **Krea 2 出图总是发灰平淡、楼梯穿帮、镜头不炸** → 看 [`docs/05_prompt_engineering_cfg1.md`](docs/05_prompt_engineering_cfg1.md)
+
+---
+
+## 致谢与协议
+
+- 本项目文档、工作流 JSON 与脚本采用 **MIT License** 开源。
+- 仅分享工作流拓扑、参数配方与工程经验，**不包含任何模型权重或第三方商业/私有素材**；请遵循各开源底模、LoRA 及自定义节点原作者的许可协议下载使用。

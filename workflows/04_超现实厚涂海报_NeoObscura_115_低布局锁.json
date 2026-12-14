@@ -1,0 +1,996 @@
+{
+  "last_node_id": 18,
+  "last_link_id": 18,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MarkdownNote",
+      "pos": [
+        40,
+        420
+      ],
+      "size": [
+        400,
+        440
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "title": "📖 NeoObscura 1.15 超现实厚涂海报铁律",
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "widgets_values": [
+        "## 🖼️ 杂志/美术馆级超现实厚涂海报\n\n### 必须遵守的 4 条核心参数（实测避坑）\n1. **只挂单 LoRA `KR2_NeoObscura_10 = 1.15`**（绝对不要压低到 0.5~0.7，也不要叠二次元画师 LoRA，否则退化成普通动漫贴红黑壁纸）；\n2. **V11 角色卡必须放开布局和画风**：已锁好 `How strongly = 0.72`、`Early layout = 0.15`、`Style reach = 0.25`、`Structure = 0.40`；\n3. **提示词禁忌**：开头带 `Illustration image :`，末尾带 `Poster, digital art`，**绝不写 `anime ink linework`**，改写 `soft sculptural painterly shading`；\n4. **保留日系刘海小技巧**：如需保留原立绘的轻薄齐刘海（防止自动梳成成熟大背头），在提示词里显式加上 `soft wispy anime front bangs framing her forehead`。"
+      ],
+      "color": "#2a363b",
+      "bgcolor": "#1e2428"
+    },
+    {
+      "id": 2,
+      "type": "UNETLoader",
+      "pos": [
+        40,
+        80
+      ],
+      "size": [
+        400,
+        82
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "title": "🧠 Krea 2 主底模（可切 CatTower INT4 / DaSiWa INT8 / FP8）",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "krea2_turbo_fp8.safetensors",
+        "default"
+      ],
+      "color": "#233",
+      "bgcolor": "#355"
+    },
+    {
+      "id": 3,
+      "type": "CLIPLoader",
+      "pos": [
+        40,
+        195
+      ],
+      "size": [
+        400,
+        106
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "title": "👁️ Qwen3-VL-4B 多模态编码器",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3vl_4b_fp8_scaled.safetensors",
+        "krea2",
+        "default"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "VAELoader",
+      "pos": [
+        40,
+        335
+      ],
+      "size": [
+        400,
+        58
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "title": "🎞️ Qwen Image VAE（铁律不可换）",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            17
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "qwen_image_vae.safetensors"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        490,
+        80
+      ],
+      "size": [
+        360,
+        82
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "title": "LoRA 1: NeoObscura 超现实厚涂",
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            6,
+            8
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "KR2_NeoObscura_10.safetensors",
+        1.15
+      ]
+    },
+    {
+      "id": 6,
+      "type": "LoadImage",
+      "pos": [
+        900,
+        80
+      ],
+      "size": [
+        260,
+        310
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "title": "📷 角色脸型/特征参考 (低布局拉扯)",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            2
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "character_portrait_ref.png",
+        "image"
+      ]
+    },
+    {
+      "id": 7,
+      "type": "KGKrea2ImageGuideCardV11",
+      "pos": [
+        1190,
+        80
+      ],
+      "size": [
+        340,
+        490
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "title": "🎴 引导卡: 角色脸型/特征参考 (低布局拉扯)",
+      "inputs": [
+        {
+          "name": "Reference image",
+          "type": "IMAGE",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "guide_card",
+          "type": "KG_KREA_REFERENCE",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KGKrea2ImageGuideCardV11"
+      },
+      "widgets_values": [
+        0.72,
+        "keep the same subject",
+        "overall image",
+        "use image as-is",
+        0.85,
+        0.75,
+        "use stack setting",
+        "use stack setting",
+        "preserve same subject",
+        0.15,
+        0.85,
+        2.5,
+        0.7,
+        0.25,
+        "toward this image",
+        "recipe decides",
+        0.4,
+        0.85
+      ]
+    },
+    {
+      "id": 8,
+      "type": "KGTextEncodeKreaImageReferencesV11",
+      "pos": [
+        1600,
+        80
+      ],
+      "size": [
+        480,
+        520
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "title": "✍️ V11 参考图 + 长提示词编码（写 Input 1/2...）",
+      "inputs": [
+        {
+          "name": "Krea CLIP",
+          "type": "CLIP",
+          "link": 3
+        },
+        {
+          "name": "Reference 1 guide card",
+          "type": "KG_KREA_REFERENCE",
+          "link": 4
+        },
+        {
+          "name": "Reference 2 guide card",
+          "type": "KG_KREA_REFERENCE",
+          "link": null
+        },
+        {
+          "name": "Reference 3 guide card",
+          "type": "KG_KREA_REFERENCE",
+          "link": null
+        },
+        {
+          "name": "Reference 4 guide card",
+          "type": "KG_KREA_REFERENCE",
+          "link": null
+        },
+        {
+          "name": "Reference 5 guide card",
+          "type": "KG_KREA_REFERENCE",
+          "link": null
+        },
+        {
+          "name": "Reference 6 guide card",
+          "type": "KG_KREA_REFERENCE",
+          "link": null
+        },
+        {
+          "name": "Reference 7 guide card",
+          "type": "KG_KREA_REFERENCE",
+          "link": null
+        },
+        {
+          "name": "Reference 8 guide card",
+          "type": "KG_KREA_REFERENCE",
+          "link": null
+        },
+        {
+          "name": "Reference 9 guide card",
+          "type": "KG_KREA_REFERENCE",
+          "link": null
+        },
+        {
+          "name": "Reference 10 guide card",
+          "type": "KG_KREA_REFERENCE",
+          "link": null
+        },
+        {
+          "name": "Reference 11 guide card",
+          "type": "KG_KREA_REFERENCE",
+          "link": null
+        },
+        {
+          "name": "Reference 12 guide card",
+          "type": "KG_KREA_REFERENCE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "links": [
+            5
+          ]
+        },
+        {
+          "name": "stack_report",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "name": "prepared_references",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KGTextEncodeKreaImageReferencesV11"
+      },
+      "widgets_values": [
+        "Illustration image :\nA vertical commercial surreal expressionist poster composition split violently down the center by a sharp diagonal line of negative space, the left side filled with flat saturated vermilion crimson and the right side with deep abyssal void black. Emerging monumentally from the crimson left side in a dramatic close-up side-profile portrait is the pale-skinned short-haired girl from Input 1, keeping her delicate facial features, smooth pale porcelain-like skin, half-lidded luminous lavender eye, and tousled short ink-black hair with soft wispy anime front bangs framing her forehead. Fine painterly dark cracks trace delicately across her pale cheek and neck as her dark hair and the black quilted hood of her white futuristic techwear collar dissolve seamlessly into the abyssal black right side, transforming into a lush, intricate tangle of obsidian biomechanical cables, glowing violet optics, and neon cyan conduits drifting through deep atmospheric darkness. Soft sculptural painterly shading on her serene face, fine-art editorial poster lighting, subtle dark film grain, extreme contrast, flat crimson color blocking against deep moody shadows, aggressive negative space. Palette: saturated crimson, abyssal black, porcelain white, lavender, neon cyan and violet. Poster, digital art.",
+        1.25,
+        "artist friendly - soft at low values",
+        "high - more exact (512)",
+        "keep full image shape",
+        "smart per-card timing",
+        0.4,
+        "gentle guard - keep my prompt words",
+        "off - use my values",
+        "reuse between runs - faster tuning"
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 9,
+      "type": "easy cleanGpuUsed",
+      "pos": [
+        2110,
+        140
+      ],
+      "size": [
+        260,
+        50
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "title": "🧹 清显存（编码后释放 Qwen3-VL）",
+      "inputs": [
+        {
+          "name": "anything",
+          "type": "*",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": [
+            9
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "easy cleanGpuUsed"
+      }
+    },
+    {
+      "id": 10,
+      "type": "EmptySD3LatentImage",
+      "pos": [
+        2420,
+        80
+      ],
+      "size": [
+        290,
+        106
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "title": "📐 画布尺寸 (1088×1440)",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptySD3LatentImage"
+      },
+      "widgets_values": [
+        1088,
+        1440,
+        1
+      ]
+    },
+    {
+      "id": 11,
+      "type": "Krea2TurboReferenceSigmaSchedulerFromLatent",
+      "pos": [
+        2420,
+        220
+      ],
+      "size": [
+        330,
+        106
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "title": "⚡ Turbo 专用 Sigma（10步极速）",
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 6
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "links": [
+            13
+          ]
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "links": [
+            14
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Krea2TurboReferenceSigmaSchedulerFromLatent"
+      },
+      "widgets_values": [
+        10,
+        1.0
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 12,
+      "type": "RandomNoise",
+      "pos": [
+        2420,
+        360
+      ],
+      "size": [
+        290,
+        82
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "title": "🎲 随机种子",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [
+            10
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RandomNoise"
+      },
+      "widgets_values": [
+        20261488,
+        "randomize"
+      ]
+    },
+    {
+      "id": 13,
+      "type": "BasicGuider",
+      "pos": [
+        2420,
+        475
+      ],
+      "size": [
+        290,
+        66
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "title": "🧭 BasicGuider (CFG=1.0)",
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 8
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 9
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            11
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "BasicGuider"
+      }
+    },
+    {
+      "id": 14,
+      "type": "KSamplerSelect",
+      "pos": [
+        2420,
+        575
+      ],
+      "size": [
+        290,
+        58
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "title": "⚙️ 采样器（推荐 er_sde）",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "links": [
+            12
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSamplerSelect"
+      },
+      "widgets_values": [
+        "er_sde"
+      ]
+    },
+    {
+      "id": 15,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        2790,
+        220
+      ],
+      "size": [
+        300,
+        146
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "title": "🚀 高速采样器（8步≈95秒 / 6步≈75秒）",
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 10
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 11
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 12
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 13
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            15
+          ]
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SamplerCustomAdvanced"
+      },
+      "color": "#233",
+      "bgcolor": "#355"
+    },
+    {
+      "id": 16,
+      "type": "easy cleanGpuUsed",
+      "pos": [
+        2790,
+        410
+      ],
+      "size": [
+        290,
+        50
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "title": "🧹 清显存（采样后释放主模型）",
+      "inputs": [
+        {
+          "name": "anything",
+          "type": "*",
+          "link": 15
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": [
+            16
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "easy cleanGpuUsed"
+      }
+    },
+    {
+      "id": 17,
+      "type": "VAEDecodeTiled",
+      "pos": [
+        3130,
+        220
+      ],
+      "size": [
+        310,
+        150
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "title": "🎞️ 分块解码（8G显存防爆）",
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 16
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 17
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            18
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecodeTiled"
+      },
+      "widgets_values": [
+        512,
+        64,
+        64,
+        8
+      ]
+    },
+    {
+      "id": 18,
+      "type": "SaveImage",
+      "pos": [
+        3130,
+        410
+      ],
+      "size": [
+        360,
+        320
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "title": "💾 保存高清成图",
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 18
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "Krea2_Studio/09_NeoObscura115_Poster"
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      5,
+      0,
+      "MODEL"
+    ],
+    [
+      2,
+      6,
+      0,
+      7,
+      0,
+      "IMAGE"
+    ],
+    [
+      3,
+      3,
+      0,
+      8,
+      0,
+      "CLIP"
+    ],
+    [
+      4,
+      7,
+      0,
+      8,
+      1,
+      "KG_KREA_REFERENCE"
+    ],
+    [
+      5,
+      8,
+      0,
+      9,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      6,
+      5,
+      0,
+      11,
+      0,
+      "MODEL"
+    ],
+    [
+      7,
+      10,
+      0,
+      11,
+      1,
+      "LATENT"
+    ],
+    [
+      8,
+      5,
+      0,
+      13,
+      0,
+      "MODEL"
+    ],
+    [
+      9,
+      9,
+      0,
+      13,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      10,
+      12,
+      0,
+      15,
+      0,
+      "NOISE"
+    ],
+    [
+      11,
+      13,
+      0,
+      15,
+      1,
+      "GUIDER"
+    ],
+    [
+      12,
+      14,
+      0,
+      15,
+      2,
+      "SAMPLER"
+    ],
+    [
+      13,
+      11,
+      0,
+      15,
+      3,
+      "SIGMAS"
+    ],
+    [
+      14,
+      11,
+      1,
+      15,
+      4,
+      "LATENT"
+    ],
+    [
+      15,
+      15,
+      0,
+      16,
+      0,
+      "LATENT"
+    ],
+    [
+      16,
+      16,
+      0,
+      17,
+      0,
+      "LATENT"
+    ],
+    [
+      17,
+      4,
+      0,
+      17,
+      1,
+      "VAE"
+    ],
+    [
+      18,
+      17,
+      0,
+      18,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "① 底模 + NeoObscura 1.15 单挂",
+      "bounding": [
+        20,
+        20,
+        830,
+        870
+      ],
+      "color": "#7a2e2e",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "② V11 低布局拉扯角色卡（只保脸和服饰标志）",
+      "bounding": [
+        880,
+        20,
+        680,
+        620
+      ],
+      "color": "#4a3f78",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "③ 厚涂海报提示词编码（1.25）",
+      "bounding": [
+        1580,
+        20,
+        800,
+        620
+      ],
+      "color": "#2e6b4e",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "④ 10步 Turbo 采样 + 8G分块解码",
+      "bounding": [
+        2400,
+        20,
+        1110,
+        720
+      ],
+      "color": "#7a5230",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.65,
+      "offset": [
+        100,
+        80
+      ]
+    }
+  },
+  "version": 0.4
+}
