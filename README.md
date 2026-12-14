@@ -136,7 +136,22 @@ python scripts/run_krea2.py --recipe hybridPolish --prompt-file my_prompt.txt --
 
 ---
 
-## 致谢与协议
+## 致谢与版权声明（Credits & License）
 
-- 本项目文档、工作流 JSON 与脚本采用 **MIT License** 开源。
-- 仅分享工作流拓扑、参数配方与工程经验，**不包含任何模型权重或第三方商业/私有素材**；请遵循各开源底模、LoRA 及自定义节点原作者的许可协议下载使用。
+本工作流能够成立，离不开开源社区各位底模、LoRA 与 ComfyUI 插件作者的无私贡献，在此特别署名致谢（请前往原作者页面获取权重，**本仓库严禁也不包含任何 `.safetensors` 权重文件**）：
+
+- **开源底模**：
+  - Krea 2 官方模型体系（`krea/Krea-2-Turbo`）
+  - **Cat Tower Turbo INT4 ConvRot** — `nukomasshigura`（[Hugging Face](https://huggingface.co/nukomasshigura/Krea2-Cat-Tower)）
+  - **DaSiWa Krea 2 Turbo V3 INT8** — `releaseworthy` / DaSiWa（[Hugging Face](https://huggingface.co/releaseworthy/dasiwa-krea2-turbo-int8)）
+- **开源 LoRA 创作者**（完整参数表与来源见 [`docs/03_lora_recipes_and_ab_tests.md`](docs/03_lora_recipes_and_ab_tests.md)）：
+  - `极光旧梦 v1.1 (auroraNostalgia)` — **`qingjiubenqing`**（[Civitai #3001800](https://civitai.com/models/3001800)）
+  - `Afterlight_v1` & `Detailer-KREA2` — **`alcaitiff`**（[Civitai #2776767](https://civitai.com/models/2776767) / [Civitai #2729908](https://civitai.com/models/2729908)）
+  - `KR2_NeoObscura_10` — [Civitai #2861285](https://civitai.com/models/2861285)
+  - `wlop_c1` & `Krea2Rella_c1`（**`shijingyuan0186`**）、`light_c1`（**`bakaff`**）、`krea2-midj_c1`（**`fengmu`**）、`z3zz4-k2-4_c1`（**`storyaura`**）— [ModelScope AIGC](https://www.modelscope.cn/aigc/home)
+  - `krea2-anythng` Sketch ControlNet — **`tori29umai`**（[Hugging Face](https://huggingface.co/tori29umai/krea2-controlnet)）
+- **核心自定义节点**：[`kgilper/krea-reference`](https://github.com/kgilper/krea-reference) · [`K3nt3L/ComfyUI-Krea2-Enhancer`](https://github.com/K3nt3L/ComfyUI-Krea2-Enhancer) · [`yolain/ComfyUI-Easy-Use`](https://github.com/yolain/ComfyUI-Easy-Use) · [`tori29umai0123/comfyui-krea2-controlnetPlus`](https://github.com/tori29umai0123/comfyui-krea2-controlnetPlus)
+
+### 协议与版权边界
+- 本项目原创文档、工作流 JSON、脚本与 SVG 示意卡采用 **MIT License** 开源。
+- 仓库内所有展示图与角色参考卡均为作者原创；任何曾用于本地对比测试的第三方参考图均因版权保护意识已主动移除并以 SVG 示意卡占位。如涉及任何版权疑虑，欢迎提 Issue 联系，我们将第一时间处理。

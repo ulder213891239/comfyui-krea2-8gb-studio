@@ -4,6 +4,7 @@
 
 - 所有原创参考卡与 SVG 示意占位卡位于 [`examples/references/`](./references/)（WebP 参考卡可直接拖进 ComfyUI `LoadImage` 使用）
 - 所有完整提示词位于 [`examples/prompts/`](./prompts/)（UTF-8 `.txt`，可直接配合 `scripts/run_krea2.py --prompt-file` 或粘贴到工作流编码器中）
+- **版权声明**：本页展示的所有角色参考卡与成图均为作者原创素材；对于测试阶段曾临时参考过的第三方画师构图/服装图，出于对原作者版权的严格尊重与防侵权意识，**已全部主动移除并用原创 SVG 参数示意卡占位替代**。请使用者在本地测试时同样只使用自己的原创素材或已获授权的图片。
 
 ---
 
@@ -99,7 +100,7 @@ Enforce decadent museum-grade dark-luxury color harmony: fifty-six percent velve
 | :---: | :---: | :---: | :---: | :---: |
 | <img src="./references/04_multi_c1_heroine.webp" height="210" /> | <img src="./references/04_multi_c2_catgirl.webp" height="210" /> | <img src="./references/04_multi_c3_tomboy.webp" height="210" /> | <img src="./references/04_multi_c4_jk.webp" height="210" /> | <img src="./references/placeholder_multi_card56_layout.svg" height="170" /> |
 
-> *注：原测试所用第三方构图参考图已因版权原因移除，上方示意卡片展示了 4 个角色的区域布局及 Card 5/6 参数规范；使用时可放入你自己的无版权构图/光影图，或不连 Card 5/6 纯靠提示词构图。*
+> *版权保护说明：本仓库严格避免未经授权转载第三方画作，因此原测试用构图参考图已主动移除，改用上方原创 SVG 占位卡说明 4 角色空间分区与 Card 5/6 参数规范；复现时请使用您自己的原创/已授权参考图，或不连 Card 5/6 纯靠提示词构图。*
 
 <p align="center">
   <img src="../assets/04_1B_multi_4char_6card_singlepass.webp" width="840" />
@@ -185,7 +186,7 @@ w10p, Exquisite theatrical 2D anime key visual illustration of the regal silver-
 | :---: | :---: | :---: | :---: |
 | <img src="./references/07_swap_c1_head_only.webp" height="310" /> | <img src="./references/placeholder_swap_card2_neckdown.svg" height="310" /> | <img src="./references/placeholder_swap_card34_framing.svg" height="310" /> | <img src="../assets/07_1B_swap_head_body_decoupled.webp" height="310" /> |
 
-> *注：出于对原作者版权的尊重，原测试使用的第三方服装参考图已移除，并用上方两张原创矢量示意卡完整标注了「颈下裁剪线」与「Card 3/4 防抢脸参数」。*
+> *版权保护说明：因高度重视原作者著作权、避免任何侵权风险，原测试所用的第三方服装参考图已从仓库与提交历史中彻底移除，并用上方两张原创 SVG 占位示意卡直观标注「颈下裁剪线」与「Card 3/4 防抢脸参数」。使用时请放入您自己的原创或已获授权的服装参考图。*
 
 <details>
 <summary>📄 展开完整提示词（<a href="./prompts/07_1B_swap_bunny_lounge.txt">07_1B_swap_bunny_lounge.txt</a>）</summary>
