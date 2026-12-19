@@ -1,0 +1,1172 @@
+{
+  "id": "e8a10180-4060-8g00-moss-frame0swap",
+  "revision": 2,
+  "last_node_id": 24,
+  "last_link_id": 29,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MarkdownNote",
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        420,
+        620
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "📌 14｜39秒极速首帧换脸指南",
+      "properties": {},
+      "widgets_values": [
+        "## ⚡ 14｜自动抽第0帧 + MOSS Edit 39秒极速首帧换脸（8GB 显存实测版）\n\n### 🎯 作用（配合 `15` 号 Ref2VA 视频换脸工作流使用）\n自动从原带货/口播视频抽出**第 0 帧**，用 **MOSS 1.1 Edit + 4 步加速 LoRA（6 步 / CFG 1.0）** 在 **~39 秒** 内完成首帧换脸，锁死原第 0 帧服装、商品、打光和背景！\n\n### 📌 使用步骤\n1. **`LoadVideo`**：选入**原视频**（自动抽取第 0 帧并留档原帧对比）。\n2. **`LoadImage`**：上传**目标模特高清正面人脸照**。\n3. 点击 **Queue**，约 **39 秒** 输出到 `output/ecom_faceswap/frame0_swapped_xxxxx_.png`。\n4. 把换脸后的第 0 帧图拖进 **`15_MiniMaxH3_电商视频换脸_Ref2VA_双图首帧精修版.json`** 的 `<Picture 1>` 即可生成高稳定度换脸视频！\n\n### 💡 实测避坑（已内置优化）\n- 必须挂 **`moss_image_sft_4_steps_lora_v2` + `CFG 1.0` + `6 steps`**；若切回 20 步 CFG 4.0，在 8GB 显卡上双图参考耗时会暴涨至 ~39 分钟。\n- 若仅需保留原发型/原商品 100% 无损的常规电商换脸，优先直接使用 38 秒出片的 **`16_HyperSwap256_1080p极速电商视频换脸_38秒.json`**。"
+      ],
+      "widgets_values_named": {
+        "text": "## ⚡ 14｜自动抽第0帧 + MOSS Edit 39秒极速首帧换脸（8GB 显存实测版）\n\n### 🎯 作用（配合 `15` 号 Ref2VA 视频换脸工作流使用）\n自动从原带货/口播视频抽出**第 0 帧**，用 **MOSS 1.1 Edit + 4 步加速 LoRA（6 步 / CFG 1.0）** 在 **~39 秒** 内完成首帧换脸，锁死原第 0 帧服装、商品、打光和背景！\n\n### 📌 使用步骤\n1. **`LoadVideo`**：选入**原视频**（自动抽取第 0 帧并留档原帧对比）。\n2. **`LoadImage`**：上传**目标模特高清正面人脸照**。\n3. 点击 **Queue**，约 **39 秒** 输出到 `output/ecom_faceswap/frame0_swapped_xxxxx_.png`。\n4. 把换脸后的第 0 帧图拖进 **`15_MiniMaxH3_电商视频换脸_Ref2VA_双图首帧精修版.json`** 的 `<Picture 1>` 即可生成高稳定度换脸视频！\n\n### 💡 实测避坑（已内置优化）\n- 必须挂 **`moss_image_sft_4_steps_lora_v2` + `CFG 1.0` + `6 steps`**；若切回 20 步 CFG 4.0，在 8GB 显卡上双图参考耗时会暴涨至 ~39 分钟。\n- 若仅需保留原发型/原商品 100% 无损的常规电商换脸，优先直接使用 38 秒出片的 **`16_HyperSwap256_1080p极速电商视频换脸_38秒.json`**。"
+      },
+      "color": "#222",
+      "bgcolor": "#000"
+    },
+    {
+      "id": 2,
+      "type": "LoadVideo",
+      "pos": [
+        500,
+        40
+      ],
+      "size": [
+        360,
+        120
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "file",
+          "type": "COMBO",
+          "widget": {
+            "name": "file"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "title": "🎥 1. 选择原带货视频 (自动抽第0帧)",
+      "properties": {
+        "Node name for S&R": "LoadVideo"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 3,
+      "type": "GetVideoComponents",
+      "pos": [
+        500,
+        200
+      ],
+      "size": [
+        360,
+        130
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            2
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": null
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "links": null
+        },
+        {
+          "name": "bit_depth",
+          "type": "COMBO",
+          "links": null
+        },
+        {
+          "name": "color_space",
+          "type": "COMBO",
+          "links": null
+        }
+      ],
+      "title": "🎞️ 拆解视频帧",
+      "properties": {
+        "Node name for S&R": "GetVideoComponents"
+      }
+    },
+    {
+      "id": 4,
+      "type": "ImageFromBatch",
+      "pos": [
+        500,
+        370
+      ],
+      "size": [
+        360,
+        100
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            3,
+            4
+          ]
+        }
+      ],
+      "title": "✂️ 抽取第 0 帧 (batch_index=0)",
+      "properties": {
+        "Node name for S&R": "ImageFromBatch"
+      },
+      "widgets_values": [
+        0,
+        1
+      ],
+      "widgets_values_named": {
+        "batch_index": 0,
+        "length": 1
+      }
+    },
+    {
+      "id": 5,
+      "type": "SaveImage",
+      "pos": [
+        500,
+        510
+      ],
+      "size": [
+        360,
+        260
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 3
+        }
+      ],
+      "outputs": [],
+      "title": "📷 原视频第0帧留档 (对比用)",
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "ecom_faceswap/frame0_original"
+      ]
+    },
+    {
+      "id": 6,
+      "type": "ImageScaleToTotalPixels",
+      "pos": [
+        500,
+        810
+      ],
+      "size": [
+        360,
+        110
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            5,
+            6
+          ]
+        }
+      ],
+      "title": "📐 第0帧缩放到 0.65MP (匹配H3画布)",
+      "properties": {
+        "Node name for S&R": "ImageScaleToTotalPixels"
+      },
+      "widgets_values": [
+        "lanczos",
+        0.65,
+        16
+      ]
+    },
+    {
+      "id": 7,
+      "type": "GetImageSize",
+      "pos": [
+        500,
+        960
+      ],
+      "size": [
+        360,
+        86
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            8
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            9
+          ]
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "title": "读取第0帧宽高",
+      "properties": {
+        "Node name for S&R": "GetImageSize"
+      }
+    },
+    {
+      "id": 8,
+      "type": "EmptyFlux2LatentImage",
+      "pos": [
+        500,
+        1080
+      ],
+      "size": [
+        360,
+        110
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 8
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 9
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            10
+          ]
+        }
+      ],
+      "title": "📐 输出画布 (1:1 锁原视频比例)",
+      "properties": {
+        "Node name for S&R": "EmptyFlux2LatentImage"
+      },
+      "widgets_values": [
+        624,
+        1104,
+        1
+      ]
+    },
+    {
+      "id": 9,
+      "type": "LoadImage",
+      "pos": [
+        920,
+        810
+      ],
+      "size": [
+        380,
+        340
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            11
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "title": "👤 2. 上传目标模特高清人脸照 (Image 2)",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "target_face_ref.png",
+        "image"
+      ],
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 10,
+      "type": "ImageScaleToTotalPixels",
+      "pos": [
+        920,
+        1190
+      ],
+      "size": [
+        380,
+        110
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            12
+          ]
+        }
+      ],
+      "title": "📐 人脸参考图缩放到 0.25MP (提速省显存)",
+      "properties": {
+        "Node name for S&R": "ImageScaleToTotalPixels"
+      },
+      "widgets_values": [
+        "lanczos",
+        0.25,
+        16
+      ]
+    },
+    {
+      "id": 11,
+      "type": "UNETLoader",
+      "pos": [
+        920,
+        40
+      ],
+      "size": [
+        380,
+        82
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            14
+          ]
+        }
+      ],
+      "title": "1. MOSS 1.1 底模 (INT8)",
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "MiaoMiao Harem _MOSS_1.1_INT8.safetensors",
+        "default"
+      ]
+    },
+    {
+      "id": 12,
+      "type": "ModelAttentionBackend",
+      "pos": [
+        920,
+        160
+      ],
+      "size": [
+        380,
+        58
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "title": "2. MOSS 注意力加速 (CK INT8)",
+      "properties": {
+        "Node name for S&R": "ModelAttentionBackend"
+      },
+      "widgets_values": [
+        "comfy kitchen attention"
+      ],
+      "color": "#1e3a52",
+      "bgcolor": "#2a4b63"
+    },
+    {
+      "id": 13,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        920,
+        255
+      ],
+      "size": [
+        380,
+        82
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 15
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            16
+          ]
+        }
+      ],
+      "title": "3. MOSS 参考图编辑 LoRA",
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "moss_image_edit_lora_rank_64_bf16.safetensors",
+        1.0
+      ],
+      "color": "#33294a",
+      "bgcolor": "#483a66"
+    },
+    {
+      "id": 14,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        920,
+        375
+      ],
+      "size": [
+        380,
+        82
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 16
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            17
+          ]
+        }
+      ],
+      "title": "4. MOSS 4步加速 LoRA (必开提速60倍!)",
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "moss_image_sft_4_steps_lora_v2_600_avg_rank_72_bf16.safetensors",
+        1.0
+      ],
+      "color": "#2d2642",
+      "bgcolor": "#3f365c"
+    },
+    {
+      "id": 15,
+      "type": "CLIPLoader",
+      "pos": [
+        920,
+        500
+      ],
+      "size": [
+        380,
+        106
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            18
+          ]
+        }
+      ],
+      "title": "5. Qwen3.5-9B 文本编码器",
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3.5_9b_w4a8_gptq.safetensors",
+        "moss_image",
+        "default"
+      ]
+    },
+    {
+      "id": 16,
+      "type": "VAELoader",
+      "pos": [
+        920,
+        645
+      ],
+      "size": [
+        380,
+        58
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            20,
+            22
+          ]
+        }
+      ],
+      "title": "6. FLUX.2 VAE",
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "flux2-vae.safetensors"
+      ]
+    },
+    {
+      "id": 17,
+      "type": "TextEncodeMOSSImageEdit",
+      "pos": [
+        1360,
+        40
+      ],
+      "size": [
+        450,
+        360
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 18
+        },
+        {
+          "name": "images.image_0",
+          "type": "IMAGE",
+          "link": 6
+        },
+        {
+          "name": "images.image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 12
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 20
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            23,
+            24
+          ]
+        }
+      ],
+      "title": "✨ 正向换脸指令 (Image1第0帧 + Image2目标脸)",
+      "properties": {
+        "Node name for S&R": "TextEncodeMOSSImageEdit"
+      },
+      "widgets_values": [
+        "Replace only the person's face in Image 1 with the exact facial identity, facial bone structure, eyes, eyebrows, nose, lips, and natural skin texture of the person in Image 2. Keep Image 1's exact camera framing, head angle, original hairstyle, outfit, fabric texture, held product, brand logos, hands, studio lighting, shadows, and background 100% unchanged. Ignore the clothing and background of Image 2 completely. Natural skin pores, unretouched realistic commercial photography, seamless lighting blend.",
+        "Moss-Image-Edit",
+        1.0
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 18,
+      "type": "ConditioningZeroOut",
+      "pos": [
+        1360,
+        440
+      ],
+      "size": [
+        450,
+        50
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 24
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            26
+          ]
+        }
+      ],
+      "title": "空负向条件 (CFG 1.0 极速模式)",
+      "properties": {
+        "Node name for S&R": "ConditioningZeroOut"
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 19,
+      "type": "easy cleanGpuUsed",
+      "pos": [
+        1360,
+        530
+      ],
+      "size": [
+        450,
+        50
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "anything",
+          "type": "*",
+          "link": 23
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": [
+            25
+          ]
+        }
+      ],
+      "title": "🧹 清理1：卸载 9B 编码器保显存",
+      "properties": {
+        "Node name for S&R": "easy cleanGpuUsed"
+      },
+      "color": "#2d3b2d",
+      "bgcolor": "#3d523d"
+    },
+    {
+      "id": 21,
+      "type": "KSampler",
+      "pos": [
+        1860,
+        40
+      ],
+      "size": [
+        350,
+        290
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 17
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 25
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 26
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            27
+          ]
+        }
+      ],
+      "title": "🎲 首帧极速采样 (6步 / CFG 1.0 / ~39秒)",
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        20261219,
+        "randomize",
+        6,
+        1.0,
+        "euler",
+        "sgm_uniform",
+        1.0
+      ],
+      "color": "#33294a",
+      "bgcolor": "#483a66"
+    },
+    {
+      "id": 22,
+      "type": "easy cleanGpuUsed",
+      "pos": [
+        1860,
+        370
+      ],
+      "size": [
+        350,
+        50
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "anything",
+          "type": "*",
+          "link": 27
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": [
+            28
+          ]
+        }
+      ],
+      "title": "🧹 清理2：卸载 MOSS 腾给 VAE",
+      "properties": {
+        "Node name for S&R": "easy cleanGpuUsed"
+      },
+      "color": "#2d3b2d",
+      "bgcolor": "#3d523d"
+    },
+    {
+      "id": 23,
+      "type": "VAEDecodeTiled",
+      "pos": [
+        1860,
+        460
+      ],
+      "size": [
+        350,
+        150
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 28
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 22
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            29
+          ]
+        }
+      ],
+      "title": "🧩 FLUX.2 VAE 分块解码 (防 8G OOM)",
+      "properties": {
+        "Node name for S&R": "VAEDecodeTiled"
+      },
+      "widgets_values": [
+        512,
+        64,
+        64,
+        8
+      ],
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 24,
+      "type": "SaveImage",
+      "pos": [
+        1860,
+        650
+      ],
+      "size": [
+        380,
+        420
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 29
+        }
+      ],
+      "outputs": [],
+      "title": "✅ 换脸后的第0帧 (拖入 15 号工作流 <Picture 1>)",
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "ecom_faceswap/frame0_swapped"
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      3,
+      0,
+      "VIDEO"
+    ],
+    [
+      2,
+      3,
+      0,
+      4,
+      0,
+      "IMAGE"
+    ],
+    [
+      3,
+      4,
+      0,
+      5,
+      0,
+      "IMAGE"
+    ],
+    [
+      4,
+      4,
+      0,
+      6,
+      0,
+      "IMAGE"
+    ],
+    [
+      5,
+      6,
+      0,
+      7,
+      0,
+      "IMAGE"
+    ],
+    [
+      6,
+      6,
+      0,
+      17,
+      1,
+      "IMAGE"
+    ],
+    [
+      8,
+      7,
+      0,
+      8,
+      0,
+      "INT"
+    ],
+    [
+      9,
+      7,
+      1,
+      8,
+      1,
+      "INT"
+    ],
+    [
+      10,
+      8,
+      0,
+      21,
+      3,
+      "LATENT"
+    ],
+    [
+      11,
+      9,
+      0,
+      10,
+      0,
+      "IMAGE"
+    ],
+    [
+      12,
+      10,
+      0,
+      17,
+      2,
+      "IMAGE"
+    ],
+    [
+      14,
+      11,
+      0,
+      12,
+      0,
+      "MODEL"
+    ],
+    [
+      15,
+      12,
+      0,
+      13,
+      0,
+      "MODEL"
+    ],
+    [
+      16,
+      13,
+      0,
+      14,
+      0,
+      "MODEL"
+    ],
+    [
+      17,
+      14,
+      0,
+      21,
+      0,
+      "MODEL"
+    ],
+    [
+      18,
+      15,
+      0,
+      17,
+      0,
+      "CLIP"
+    ],
+    [
+      20,
+      16,
+      0,
+      17,
+      3,
+      "VAE"
+    ],
+    [
+      22,
+      16,
+      0,
+      23,
+      1,
+      "VAE"
+    ],
+    [
+      23,
+      17,
+      0,
+      19,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      24,
+      17,
+      0,
+      18,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      25,
+      19,
+      0,
+      21,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      26,
+      18,
+      0,
+      21,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      27,
+      21,
+      0,
+      22,
+      0,
+      "LATENT"
+    ],
+    [
+      28,
+      22,
+      0,
+      23,
+      0,
+      "LATENT"
+    ],
+    [
+      29,
+      23,
+      0,
+      24,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.55,
+      "offset": [
+        20,
+        20
+      ]
+    }
+  },
+  "version": 0.4
+}

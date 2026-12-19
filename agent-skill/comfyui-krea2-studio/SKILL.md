@@ -1,9 +1,10 @@
 ---
 name: comfyui-krea2-studio
 description: >-
-  Operate a local 8GB-VRAM ComfyUI Krea 2 anime key-visual workflow (Cat Tower INT4 /
-  DaSiWa V3 INT8 / Krea 2 FP8, Hybrid+Polish, Plan C, krea-reference V11 single/multi-char/costume-swap,
-  NeoObscura 1.15, and cfg=1.0 art-director prompt engineering).
+  Operate a local 8GB-VRAM ComfyUI studio for both 2D anime key visuals (Krea 2 Cat Tower INT4 /
+  DaSiWa V3 INT8 / Krea 2 FP8, Hybrid+Polish, Plan C, krea-reference V11, NeoObscura 1.15, MOSS 1.1 /
+  SeedVR2 4K) and video generation, face/outfit swap & upscaling (MiniMax H3 W4A8 + ClipProj 4B +
+  native stereo audio, HyperSwap 256 1080p face swap, SeedVR2 7B TDR-safe video upscale).
 ---
 
 # ComfyUI Krea 2 Studio Runbook (8GB VRAM / 16GB RAM)
@@ -49,4 +50,17 @@ python main.py --port 8188 --use-ck-attention --vram-headroom 0.6 --disable-pinn
 ## 4. `cfg=1.0` Prompt Engineering & Visual QC
 
 - Avoid contrast-killing words (`restrained`, `soft`, `subtle`, long `NEVER/ZERO` walls). Use bold positive camera grammar, explicit 3D architectural physics anchors, explicit 3–4 color percentages, and resolve both arms and five-fingered hands.
-- Always visually inspect every generated image before concluding: check perspective drama, 3D architectural physics, grounded footwear, clean five-fingered hands, and strict reference fidelity.
+- Always visually inspect every generated image/video before concluding: check perspective drama, 3D architectural physics, grounded footwear, clean five-fingered hands, and strict reference fidelity.
+
+## 5. Video Generation, Face/Outfit Swap & Upscaling (Workflows `11`–`17`)
+
+- **MiniMax H3 T2V / I2V (`11` / `12`)**:
+  - Stack: `minimax_h3_fl2va_pruned-w4a8_convrot_pruned.safetensors` + stock `CLIPLoader(qwen3vl_4b_fp8_scaled.safetensors, type="krea2")` → `ClipProjApply(mmh3-4b-ClipProj-v3.1-mlp.safetensors)` (NEVER use resident all-in-one loader on a single 8GB GPU) + `minimax_h3_video_vae_int8_convrot.safetensors` + `minimax_h3_audio_vae_fp32.safetensors`.
+  - Safe defaults: `0.4 MP` (`864×480` @ 16:9), `3s` (`73 frames` on `17k+5` grid @ 24fps), `turbo_mode=True` (`8 steps`, `res_multistep`, ~126s). Toggle `turbo_mode=False` (`20 steps`, `euler`) for maximum fidelity or external custom LoRAs (`0.85`; or `0.65–0.75` under Turbo).
+  - API submission: flatten frontend Subgraph workflows (`11`/`12`) into standard API nodes before `POST /prompt`.
+- **Video Outfit Swap (`13`) & Face Swap (`14`+`15` vs `16`)**:
+  - Outfit swap (`13`): 2-step workflow — swap Frame 0 cleanly first (e.g. workflow `02`), then pass as `<Picture 1>` into `Ref2VA` + `MiniMaxH3AddGuide (frame_idx=0)` to lock clothing from `0.00s`.
+  - Standard e-commerce face swap (`16`, `ComfyUI-HyperSwap-Lite`): **~38s** for 3s 1080p (73f), 100% lossless product/text/clothes/audio, scales to 15–60s clips.
+  - Full-head relighting / hairstyle change (`14` + `15`): `14` MOSS Edit Frame-0 swap MUST keep `moss_image_sft_4_steps_lora_v2` + `6 steps` + `CFG 1.0` (~39s vs ~39 min at 20 steps CFG 4.0); feed output into `15` Ref2VA dual-image workflow.
+- **SeedVR2 7B Video Upscale (`17`)**:
+  - Keep the 8GB TDR-safe preset (`720/1280`, `batch_size=5`, `temporal_overlap=2`, `blocks_to_swap=32`, VAE tiled `512/64`). NEVER run `1080/1920` with `batch_size=5` on 8GB VRAM (triggers Windows GPU TDR reset); drop to `batch_size=1, temporal_overlap=0` if 1080p is strictly required.
